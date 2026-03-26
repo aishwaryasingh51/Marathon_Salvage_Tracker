@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marathon Salvage Tracker</title>
+    <meta name="description" content="Track your salvage and find the best farming zones in Marathon.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Fullscreen Loading Video Overlay -->
+    <div id="loadingScreen" class="loading-screen">
+        <video id="loadingVideo" autoplay muted playsinline>
+            <source src="marathon_transition.webm" type="video/webm">
+        </video>
+    </div>
+
+    <div class="app-container hidden-app" id="appContainer">
+        <!-- Left Pane: Search Section -->
+        <aside class="search-pane glitch-load delay-1">
+            <header class="glitch-load delay-2">
+                <h1>Salvage Tracker</h1>
+                <p>Find & track materials to optimize your farm.</p>
+            </header>
+            <div class="search-box glitch-load delay-3">
+                <input type="text" id="searchInput" placeholder="Search salvage..." autocomplete="off">
+            </div>
+            <div class="results-container glitch-load delay-4" id="searchResults">
+                <!-- Search results populated here -->
+            </div>
+        </aside>
+
+        <!-- Right Pane: Tracker Section -->
+        <main class="tracker-pane glitch-load delay-2">
+            <header class="tracker-header glitch-load delay-3">
+                <h2>Best Zones</h2>
+                <div class="zones-total-count" id="totalItemsCount">0 Items Tracked</div>
+            </header>
+            <div class="zones-container glitch-load delay-4" id="zonesContainer">
+                <div class="tracker-empty" style="grid-column: 1 / -1; height: 100%; display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center;">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 8px; color: var(--text-primary);">Tracker Loading...</h3>
+                        <p style="color: var(--text-secondary);">Waiting for salvage data to load.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
