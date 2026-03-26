@@ -13,13 +13,12 @@ The app is inspired by the design in `Marathon Salvage Source.png`.
 ```
 Marathon_Salvage_Tracker/
 ├── index.html                  # Main HTML entry point
-├── style.css                   # All styling (vanilla CSS, dark theme, glassmorphism)
+├── style.css                   # All styling (vanilla CSS, brutalist theme)
 ├── script.js                   # All application logic (search, tracking, ranking, persistence)
 ├── marathon_salvage.json       # Salvage item database (generated from .xlsx)
 ├── marathon_salvage.xlsx       # Original source data (Excel spreadsheet)
-├── Marathon Salvage Source.png  # UI design inspiration reference image
-├── marathon_transition.webm    # Transition animation asset
-└── claude.md                   # This file — project documentation
+├── README.md                   # Public GitHub documentation
+└── claude.md                   # Assistant-focused project documentation (this file)
 ```
 
 ---
