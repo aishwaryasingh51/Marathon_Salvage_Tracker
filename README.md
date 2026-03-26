@@ -4,7 +4,7 @@
 
 A high-fidelity, brutalist salvage tracking tool for Marathon players. Optimize your farming runs by identifying which maps and specific zones contain the most materials you need.
 
-[**Launch the Tracker**](https://<your-username>.github.io/Marathon_Salvage_Tracker/)
+[**Launch the Tracker**](https://aishwaryasingh51.github.io/Marathon_Salvage_Tracker/)
 
 ---
 

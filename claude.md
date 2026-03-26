@@ -17,6 +17,7 @@ Marathon_Salvage_Tracker/
 ├── script.js                   # All application logic (search, tracking, ranking, persistence)
 ├── marathon_salvage.json       # Salvage item database (generated from .xlsx)
 ├── marathon_salvage.xlsx       # Original source data (Excel spreadsheet)
+├── Marathon_Bungie_Icon.svg    # Page favicon
 ├── README.md                   # Public GitHub documentation
 └── claude.md                   # Assistant-focused project documentation (this file)
 ```
