@@ -1,5 +1,5 @@
 const SMOOTHING_FACTOR = 0.15;
-const INTERACTIVE = 'a, button, input, select, textarea, .result-item:not(.added), .tracked-item, .loading-screen';
+const INTERACTIVE = 'a, button, input, select, textarea, .result-item, .tracked-item, .loading-screen';
 
 export function initCursor() {
     const primary = document.getElementById('cursor-primary');
@@ -33,13 +33,8 @@ export function initCursor() {
         secondary.style.opacity = '1';
     });
 
-    document.addEventListener('mouseover', (e) => {
-        if (e.target.closest(INTERACTIVE)) secondary.classList.add('cursor-hover');
-    });
-
-    document.addEventListener('mouseout', (e) => {
-        if (e.target.closest(INTERACTIVE)) secondary.classList.remove('cursor-hover');
-    });
+    document.addEventListener('mousedown', () => secondary.classList.add('cursor-click'));
+    document.addEventListener('mouseup', () => secondary.classList.remove('cursor-click'));
 
     function animate() {
         trail.x += (mouse.x - trail.x) * SMOOTHING_FACTOR;
@@ -47,6 +42,10 @@ export function initCursor() {
 
         primary.style.transform = `translate(${mouse.x}px, ${mouse.y}px) translate(-50%, -50%)`;
         secondary.style.transform = `translate(${trail.x}px, ${trail.y}px) translate(-50%, -50%)`;
+
+        const el = document.elementFromPoint(mouse.x, mouse.y);
+        const hovering = !!(el && el.closest(INTERACTIVE));
+        secondary.classList.toggle('cursor-hover', hovering);
 
         requestAnimationFrame(animate);
     }
