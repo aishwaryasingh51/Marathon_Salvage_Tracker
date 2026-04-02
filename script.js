@@ -306,3 +306,49 @@ function renderZones() {
         zonesContainer.appendChild(card);
     });
 }
+
+import { initCursor } from './smoothCursor.js';
+initCursor();
+
+// Custom scrollbar for results container so cursor tracks during drag
+function initCustomScrollbar() {
+    const container = document.getElementById('searchResults');
+    const thumb = document.getElementById('scrollbarThumb');
+    const scrollbar = document.getElementById('customScrollbar');
+
+    function updateThumb() {
+        const ratio = container.clientHeight / container.scrollHeight;
+        if (ratio >= 1) { scrollbar.style.opacity = '0'; return; }
+        scrollbar.style.opacity = '1';
+        const trackHeight = scrollbar.clientHeight;
+        const thumbHeight = Math.max(ratio * trackHeight, 30);
+        const thumbTop = (container.scrollTop / container.scrollHeight) * trackHeight;
+        thumb.style.height = thumbHeight + 'px';
+        thumb.style.top = thumbTop + 'px';
+    }
+
+    container.addEventListener('scroll', updateThumb);
+    new ResizeObserver(updateThumb).observe(container);
+
+    let isDragging = false, startY = 0, startScrollTop = 0;
+
+    thumb.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startY = e.clientY;
+        startScrollTop = container.scrollTop;
+        e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const delta = e.clientY - startY;
+        const ratio = container.scrollHeight / container.clientHeight;
+        container.scrollTop = startScrollTop + delta * ratio;
+    });
+
+    document.addEventListener('mouseup', () => { isDragging = false; });
+
+    updateThumb();
+}
+
+document.addEventListener('DOMContentLoaded', initCustomScrollbar);

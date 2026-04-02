@@ -7,9 +7,22 @@
     <meta name="description" content="Track your salvage and find the best farming zones in Marathon.">
     <link rel="icon" type="image/svg+xml" href="Marathon_Bungie_Icon.svg">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="smoothCursor.css">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- SVG filter to remove white background from Marathon logo PNG -->
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <filter id="remove-white" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix"
+                    values="1 0 0 0 0
+                            0 1 0 0 0
+                            0 0 1 0 0
+                           -1 -1 -1 3 0"/>
+            </filter>
+        </defs>
+    </svg>
     <!-- Fullscreen Loading Video Overlay -->
     <div id="loadingScreen" class="loading-screen">
         <video id="loadingVideo" autoplay muted playsinline>
@@ -21,14 +34,20 @@
         <!-- Left Pane: Search Section -->
         <aside class="search-pane glitch-load delay-1">
             <header class="glitch-load delay-2">
+                <img src="Marathon_Logo.png" alt="Marathon" class="marathon-logo-img">
                 <h1>Salvage Tracker</h1>
                 <p>Find & track materials to optimize your farm.</p>
             </header>
             <div class="search-box glitch-load delay-3">
                 <input type="text" id="searchInput" placeholder="Search salvage..." autocomplete="off">
             </div>
-            <div class="results-container glitch-load delay-4" id="searchResults">
-                <!-- Search results populated here -->
+            <div class="scroll-area glitch-load delay-4">
+                <div class="results-container" id="searchResults">
+                    <!-- Search results populated here -->
+                </div>
+                <div class="custom-scrollbar" id="customScrollbar">
+                    <div class="scrollbar-thumb" id="scrollbarThumb"></div>
+                </div>
             </div>
         </aside>
 
@@ -48,6 +67,8 @@
             </div>
         </main>
     </div>
-    <script src="script.js"></script>
+    <div id="cursor-primary"></div>
+    <div id="cursor-secondary"></div>
+    <script type="module" src="script.js"></script>
 </body>
 </html>

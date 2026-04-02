@@ -129,13 +129,25 @@ body {
     opacity: 0.2;
 }
 
+.marathon-logo-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 2px;
+    filter: url(#remove-white);
+    position: relative;
+    z-index: 10;
+}
+
 .search-pane header h1 {
     font-family: 'Orbitron', sans-serif;
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
-    margin-bottom: 4px;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
     color: var(--accent-danger);
+    text-align: justify;
+    text-align-last: justify;
 }
 
 .search-pane header p {
@@ -148,6 +160,7 @@ body {
 
 .search-box {
     margin-bottom: 20px;
+    padding-right: 12px;
 }
 
 .search-box input {
@@ -169,25 +182,45 @@ body {
     background: rgba(230, 255, 0, 0.02);
 }
 
+.scroll-area {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    min-height: 0;
+}
+
 .results-container {
     flex: 1;
-    overflow-y: auto;
+    overflow-y: scroll;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding-right: 4px;
+    scrollbar-width: none;
 }
 
-::-webkit-scrollbar {
+.results-container::-webkit-scrollbar {
+    display: none;
+}
+
+.custom-scrollbar {
     width: 4px;
+    flex-shrink: 0;
+    position: relative;
 }
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-::-webkit-scrollbar-thumb {
+
+.scrollbar-thumb {
+    width: 4px;
     background: var(--border-color);
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-height: 30px;
+    transition: background 0.2s;
 }
-::-webkit-scrollbar-thumb:hover {
+
+.scrollbar-thumb:hover {
     background: var(--text-secondary);
 }
 
@@ -422,3 +455,4 @@ body {
     letter-spacing: 0.1em;
     color: var(--text-primary);
 }
+
