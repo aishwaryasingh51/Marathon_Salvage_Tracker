@@ -225,9 +225,11 @@ button.result-item.retired .item-name { text-decoration: line-through; }
     display: flex; align-items: center; gap: 16px; background: #000; border: 1px solid var(--accent-danger);
     padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; max-width: calc(100vw - 24px);
 }
+.toast span { min-width: 0; flex: 1; overflow-wrap: anywhere; }
 .toast button {
     background: var(--accent-danger); color: #000; border: 0; padding: 6px 12px; cursor: pointer;
     font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 0.08em;
+    flex-shrink: 0; white-space: nowrap;
 }
 
 /* ---- cursor off on touch / reduced motion ---- */
