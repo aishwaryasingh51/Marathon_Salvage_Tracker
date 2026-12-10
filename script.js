@@ -57,7 +57,11 @@ function commit(newList, say, undoMsg) {
     persist();
     render();
     announce(say);
-    if (undoMsg) showToast(undoMsg, () => { state.list = prev; persist(); render(); announce('Restored'); });
+    if (undoMsg) {
+        // restore only what this action removed; later edits (e.g. +1 LOOTED) stay intact
+        const removed = MST.removedEntries(prev, newList);
+        showToast(undoMsg, () => { state.list = MST.restoreRemoved(state.list, removed); persist(); render(); announce('Restored'); });
+    }
 }
 
 const nameOf = (id) => (idx.byId.get(id) ? idx.byId.get(id).name : id);
@@ -108,6 +112,7 @@ function rarityDot(color, small) {
 }
 
 function expeditionTag() { return h('span', { cls: 'tag tag-exp', text: 'EXPEDITION' }); }
+function unverifiedTag() { return h('span', { cls: 'tag tag-exp', text: 'UNVERIFIED' }); }
 
 function renderResults() {
     const box = $('searchResults');
@@ -132,6 +137,7 @@ function renderResults() {
                 h('div', { cls: 'item-faction', text: (it.factions && it.factions.length ? it.factions.join(', ') : 'Unknown Faction') + (it.status === 'retired' ? ' // RETIRED' : '') })
             ]),
             it.expedition ? expeditionTag() : null,
+            MST.isUnverified(it) ? unverifiedTag() : null,
             rarityDot(color)
         ]);
         btn.setAttribute('aria-label', it.name + ', ' + it.rarity + (tracked ? ', tracked. Activate to untrack' : '. Activate to track'));
@@ -157,6 +163,7 @@ function row(r) {
             rarityDot(color, true),
             h('span', { cls: 'row-name', text: (r.complete ? '✓ ' : '') + item.name }),
             item.expedition ? expeditionTag() : null,
+            MST.isUnverified(item) ? unverifiedTag() : null,
             h('span', { cls: 'row-qty', text: entry.have + '/' + entry.target })
         ]),
         where ? h('span', { cls: 'row-where', text: where }) : null
@@ -245,6 +252,7 @@ function showDetails(id, openSheet) {
     const title = h('div', { cls: 'det-title' }, [rarityDot(color, true), h('strong', { text: it.name }), h('span', { cls: 'det-rarity', text: it.rarity.toUpperCase() })]);
     title.querySelector('.det-rarity').style.color = color;
     if (it.expedition) title.appendChild(expeditionTag());
+    if (MST.isUnverified(it)) title.appendChild(unverifiedTag());
     if (it.status === 'retired') title.appendChild(h('span', { cls: 'tag', text: 'RETIRED' }));
     const locs = (it.locations || []).map((l) => {
         const m = idx.maps.get(l.map);
@@ -259,6 +267,7 @@ function showDetails(id, openSheet) {
         field('SOURCES', it.sources && it.sources.length ? it.sources.join(', ') : '—')
     ]));
     if (it.description) body.appendChild(h('p', { cls: 'det-desc', text: it.description }));
+    if (MST.isUnverified(it)) body.appendChild(h('p', { cls: 'det-desc', text: 'Not yet confirmed against an item-level source' }));
     const p = $('detailsPanel');
     p.classList.remove('empty');
     if (openSheet) p.classList.add('open');
@@ -311,9 +320,9 @@ function applySettingsUI() {
     $('shareBlock').hidden = !state.settings.squadShare;
 }
 
-function openModal(id, trigger) {
+function openModal(id, trigger, focusEl) {
     $(id).hidden = false;
-    const f = $(id).querySelector('input, button');
+    const f = focusEl || $(id).querySelector('input, button');
     if (f) f.focus();
     if (trigger) trigger.setAttribute('aria-expanded', 'true');
 }
@@ -330,7 +339,7 @@ function offerImport(list, label) {
     pendingImport = list;
     const n = Object.keys(list).length;
     $('sharePromptText').textContent = label + ': ' + n + ' ITEM' + (n !== 1 ? 'S' : '') + '. REPLACE YOUR LIST, MERGE INTO IT, OR IGNORE?';
-    openModal('sharePrompt');
+    openModal('sharePrompt', null, $('shareMerge'));
 }
 function resolveImport(mode) {
     $('sharePrompt').hidden = true;
@@ -394,11 +403,14 @@ function setupSettings() {
 /* ---------- two-step confirm buttons ---------- */
 function confirmButton(btn, label, action) {
     let timer = null;
+    const disarm = () => { clearInterval(timer); timer = null; btn.textContent = label; btn.classList.remove('armed'); };
     btn.addEventListener('click', () => {
-        if (timer) { clearTimeout(timer); timer = null; btn.textContent = label; btn.classList.remove('armed'); action(); return; }
-        btn.textContent = 'CONFIRM? (4S)';
+        if (timer) { disarm(); action(); return; }
+        let left = Math.round(CONFIRM_MS / 1000);
+        const paint = () => { btn.textContent = 'CONFIRM? (' + left + 'S)'; };
+        paint();
         btn.classList.add('armed');
-        timer = setTimeout(() => { timer = null; btn.textContent = label; btn.classList.remove('armed'); }, CONFIRM_MS);
+        timer = setInterval(() => { left -= 1; if (left <= 0) disarm(); else paint(); }, 1000);
     });
 }
 
@@ -426,7 +438,10 @@ function startIntro(force) {
     const app = $('appContainer');
     $('loadingScreen').classList.remove('hidden');
     if (force) app.classList.add('hidden-app'); // re-trigger the glitch-in reveal
-    try { video.currentTime = 0; const p = video.play(); if (p && p.catch) p.catch(endIntro); } catch (e) { endIntro(); return; }
+    try {
+        const src = video.querySelector('source');
+        if (src && !src.getAttribute('src') && src.dataset.src) { src.setAttribute('src', src.dataset.src); video.load(); } // download only when the intro really plays
+        video.currentTime = 0; const p = video.play(); if (p && p.catch) p.catch(endIntro); } catch (e) { endIntro(); return; }
     clearTimeout(introTimer);
     introTimer = setTimeout(endIntro, 6000); // failsafe: max 6s
 }
@@ -435,6 +450,8 @@ function setupIntro() {
     if (video) {
         video.addEventListener('ended', endIntro);
         video.addEventListener('error', endIntro);
+        const src = video.querySelector('source');
+        if (src) src.addEventListener('error', endIntro); // <source> errors do not bubble to the video
     }
     $('loadingScreen').addEventListener('click', endIntro);
     document.addEventListener('keydown', (e) => {
