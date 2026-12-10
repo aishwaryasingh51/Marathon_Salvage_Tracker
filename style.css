@@ -162,7 +162,6 @@ body {
     height: auto;
     display: block;
     margin-bottom: 2px;
-    filter: url(#remove-white);
     position: relative;
     z-index: 10;
 }

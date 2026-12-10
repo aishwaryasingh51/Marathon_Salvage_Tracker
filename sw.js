@@ -1,10 +1,10 @@
 /* Marathon Salvage Tracker service worker.
    BUMP CACHE when the precache list below changes (see claude.md, PWA section). */
-const CACHE = 'mst-v2';
+const CACHE = 'mst-v3';
 const PRECACHE = [
     './', 'index.html', 'style.css', 'features.css', 'smoothCursor.css', 'smoothCursor.js',
     'lib.js', 'script.js', 'data/salvage.json', 'manifest.webmanifest',
-    'Marathon_Logo.png', 'Marathon_Bungie_Icon.svg',
+    'Marathon_Logo.png', 'Marathon_Logo_alpha.png', 'Marathon_Bungie_Icon.svg',
     'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon-180.png'
 ];
 const OFFLINE_HTML = '<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline</title>' +
