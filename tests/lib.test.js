@@ -188,7 +188,7 @@ test('apply share replace/merge and JSON import', () => {
 
 test('version label', () => {
     assert.strictEqual(MST.versionLabel({ game_version: '1.3.0', update_name: 'Symbiosis' }), 'DATA // 1.3.0 SYMBIOSIS');
-    assert.strictEqual(MST.versionLabel(data), 'DATA // LEGACY');
+    assert.strictEqual(MST.versionLabel({ game_version: 'legacy' }), 'DATA // LEGACY');
 });
 
 test('validator passes on seed data', () => {

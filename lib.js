@@ -6,7 +6,7 @@
     const SCHEMA = 2;
     const STORAGE_KEY = 'marathon_salvage_v2';
     const LEGACY_KEY = 'marathon_salvage_tracked';
-    const RARITIES = ['Standard', 'Enhanced', 'Deluxe', 'Superior', 'Prestige'];
+    const RARITIES = ['Standard', 'Enhanced', 'Deluxe', 'Superior', 'Prestige', 'Contraband'];
     const STATUSES = ['active', 'retired'];
     const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
     const MAX_QTY = 999;

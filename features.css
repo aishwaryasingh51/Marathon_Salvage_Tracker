@@ -238,3 +238,5 @@ html.no-custom-cursor #cursor-primary, html.no-custom-cursor #cursor-secondary {
     .app-container { padding: 8px; }
     .modal-panel { padding: 14px; }
 }
+
+:root { --rarity-contraband: #ff3b5c; }

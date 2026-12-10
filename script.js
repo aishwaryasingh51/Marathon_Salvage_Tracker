@@ -7,7 +7,8 @@ const RARITY_COLORS = {
     Enhanced: 'var(--rarity-enhanced)',
     Deluxe: 'var(--rarity-deluxe)',
     Superior: 'var(--rarity-superior)',
-    Prestige: 'var(--rarity-prestige)'
+    Prestige: 'var(--rarity-prestige)',
+    Contraband: 'var(--rarity-contraband)'
 };
 const DATA_URL = 'data/salvage.json';
 const TOAST_MS = 6000;
