@@ -8,6 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="Marathon_Bungie_Icon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="smoothCursor.css">
+    <link rel="stylesheet" href="features.css">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -24,8 +25,8 @@
         </defs>
     </svg>
     <!-- Fullscreen Loading Video Overlay -->
-    <div id="loadingScreen" class="loading-screen">
-        <video id="loadingVideo" autoplay muted playsinline>
+    <div id="loadingScreen" class="loading-screen" role="button" tabindex="-1" aria-label="Skip intro (click, Esc, Enter or Space)">
+        <video id="loadingVideo" autoplay muted playsinline preload="auto">
             <source src="marathon_transition.webm" type="video/webm">
         </video>
     </div>
@@ -37,9 +38,20 @@
                 <img src="Marathon_Logo.png" alt="Marathon" class="marathon-logo-img">
                 <h1>Salvage Tracker</h1>
                 <p>Find & track materials to optimize your farm.</p>
+                <div class="header-meta">
+                    <span class="data-version" id="dataVersion">DATA // ...</span>
+                    <button type="button" class="icon-btn" id="settingsBtn" aria-haspopup="dialog" aria-controls="settingsPanel" aria-expanded="false" aria-label="Settings" title="Settings">&#9881;</button>
+                </div>
             </header>
             <div class="search-box glitch-load delay-3">
-                <input type="text" id="searchInput" placeholder="Search salvage..." autocomplete="off">
+                <label for="searchInput" class="sr-only">Search salvage by name, faction, rarity, zone or source</label>
+                <input type="search" id="searchInput" placeholder="Search salvage... ( / )" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="filter-wrap glitch-load delay-3">
+                <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="true" aria-controls="filterBar">
+                    <span>FILTERS <span id="filterCount"></span></span><span id="resultCount" class="result-count"></span>
+                </button>
+                <div class="filter-bar" id="filterBar"></div>
             </div>
             <div class="scroll-area glitch-load delay-4">
                 <div class="results-container" id="searchResults">
@@ -57,6 +69,12 @@
                 <h2>Best Zones</h2>
                 <div class="zones-total-count" id="totalItemsCount">0 Items Tracked</div>
             </header>
+            <div class="tracker-tools glitch-load delay-3" id="trackerTools" hidden>
+                <button type="button" class="tool-btn" id="clearCompletedBtn">CLEAR COMPLETED</button>
+                <button type="button" class="tool-btn danger" id="clearAllBtn">CLEAR ALL</button>
+                <span class="tool-note" id="unknownNote" hidden></span>
+                <span class="tool-note" id="storageNote" hidden>LIST NOT SAVED (STORAGE BLOCKED)</span>
+            </div>
             <div class="zones-container glitch-load delay-4" id="zonesContainer">
                 <div class="tracker-empty" style="grid-column: 1 / -1; height: 100%; display: flex; align-items: center; justify-content: center;">
                     <div style="text-align: center;">
@@ -67,8 +85,48 @@
             </div>
         </main>
     </div>
+    <!-- Details: footer bar on desktop, bottom sheet on mobile -->
+    <section class="details-panel empty" id="detailsPanel" aria-label="Item details" aria-live="off">
+        <button type="button" class="details-close" id="detailsClose" aria-label="Close details">&times;</button>
+        <div class="details-body" id="detailsBody">
+            <p class="details-hint">Hover or focus an item for details.</p>
+        </div>
+        <button type="button" class="tool-btn" id="detailsAction" hidden></button>
+    </section>
+
+    <!-- Settings -->
+    <section class="modal-panel" id="settingsPanel" role="dialog" aria-label="Settings" hidden>
+        <div class="modal-head"><h3>SETTINGS</h3><button type="button" class="details-close" id="settingsClose" aria-label="Close settings">&times;</button></div>
+        <label class="switch-row"><input type="checkbox" id="optSquad"><span>SQUAD SHARE</span></label>
+        <label class="switch-row"><input type="checkbox" id="optIntro"><span>PLAY BOOT INTRO</span></label>
+        <div class="modal-actions"><button type="button" class="tool-btn" id="replayBootBtn">REPLAY BOOT</button></div>
+        <div class="share-block" id="shareBlock" hidden>
+            <div class="modal-actions">
+                <button type="button" class="tool-btn" id="copyLinkBtn">COPY SHARE LINK</button>
+                <button type="button" class="tool-btn" id="exportBtn">EXPORT JSON</button>
+                <button type="button" class="tool-btn" id="importBtn">IMPORT JSON</button>
+                <input type="file" id="importFile" accept="application/json,.json" hidden>
+            </div>
+        </div>
+    </section>
+
+    <!-- Incoming list prompt -->
+    <section class="modal-panel" id="sharePrompt" role="alertdialog" aria-labelledby="sharePromptTitle" hidden>
+        <div class="modal-head"><h3 id="sharePromptTitle">INCOMING LIST</h3></div>
+        <p id="sharePromptText"></p>
+        <div class="modal-actions">
+            <button type="button" class="tool-btn danger" id="shareReplace">REPLACE</button>
+            <button type="button" class="tool-btn" id="shareMerge">MERGE</button>
+            <button type="button" class="tool-btn" id="shareIgnore">IGNORE</button>
+        </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button type="button" id="toastUndo">UNDO</button></div>
+    <div class="sr-only" id="liveRegion" aria-live="polite" aria-atomic="true"></div>
+
     <div id="cursor-primary"></div>
     <div id="cursor-secondary"></div>
+    <script src="lib.js"></script>
     <script type="module" src="script.js"></script>
 </body>
 </html>
