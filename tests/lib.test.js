@@ -113,7 +113,7 @@ test('zone grouping incl. ANYWHERE ON MAP and labels', () => {
     const d = mini();
     const r = MST.rankMaps(L({ a: [1, 0], b: [1, 0] }), d);
     const per = r.cards.find((c) => c.map.id === 'perimeter');
-    assert.deepStrictEqual(per.groups.map((g) => g.label), ['PERIMETER // THE BURROWS (2)', 'PERIMETER // THE RESERVOIR (1)']);
+    assert.deepStrictEqual(per.groups.map((g) => g.label), ['PERIMETER // THE BURROWS (2)']);
     const out = r.cards.find((c) => c.map.id === 'outpost');
     assert.strictEqual(out.groups.length, 1);
     assert.strictEqual(out.groups[0].anywhere, true);
@@ -289,4 +289,32 @@ test('items whose locations are all unknown maps land in GLOBAL', () => {
     assert.strictEqual(r.cards.length, 0);
     assert.strictEqual(r.global.total, 1);
     assert.strictEqual(r.global.groups[0].items[0].item.id, 'z');
+});
+
+test('multi-zone item appears once per map card, under the zone shared with other tracked items', () => {
+    const d = mini();
+    let per = MST.rankMaps(L({ b: [1, 0] }), d).cards.find((c) => c.map.id === 'perimeter');
+    assert.strictEqual(per.groups.length, 1);
+    assert.deepStrictEqual(per.groups[0].items.map((r) => r.item.id), ['b']);
+    assert.deepStrictEqual(per.groups[0].items[0].also, ['The Reservoir']);
+    per = MST.rankMaps(L({ a: [1, 0], b: [1, 0] }), d).cards.find((c) => c.map.id === 'perimeter');
+    assert.strictEqual(per.groups.length, 1);
+    assert.strictEqual(per.groups[0].zone, 'The Burrows');
+    assert.deepStrictEqual(per.groups[0].items.map((r) => r.item.id), ['a', 'b']);
+    assert.strictEqual(per.groups[0].items[0].also, undefined);
+    const mk = (id, name) => ({ id, name, aliases: [], rarity: 'Standard', factions: [], price: 1, description: '', locations: [{ map: 'perimeter', zones: ['The Reservoir'] }], sources: [], expedition: false, status: 'active', verified_by: [] });
+    d.items.push(mk('f', 'Zeta'), mk('g', 'Eta'));
+    per = MST.rankMaps(L({ b: [1, 0], f: [1, 0], g: [1, 0] }), d).cards.find((c) => c.map.id === 'perimeter');
+    assert.deepStrictEqual(per.groups.map((g) => g.zone), ['The Reservoir']);
+    assert.strictEqual(per.groups[0].items.length, 3);
+});
+
+test('multi-zone items are not double counted in card or group counts', () => {
+    const d = mini();
+    const per = MST.rankMaps(L({ a: [1, 0], b: [3, 1] }), d).cards.find((c) => c.map.id === 'perimeter');
+    assert.strictEqual(per.incomplete, 2);
+    assert.strictEqual(per.remaining, 1 + 2);
+    assert.strictEqual(per.total, 2);
+    assert.strictEqual(per.groups.reduce((n, g) => n + g.items.length, 0), 2);
+    assert.ok(per.groups.every((g) => g.label.endsWith('(' + g.items.length + ')')));
 });

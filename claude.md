@@ -137,3 +137,4 @@ Then open `http://localhost:8000` in a browser.
 - New data goes in `data/salvage.json`; run the validator and tests before committing.
 - New rarities: add to `RARITIES` in lib.js, `RARITY_COLORS` in script.js and a `--rarity-*` var.
 - Keep this file updated when structure or behaviour changes.
+- Map cards list each tracked item once (under the zone shared by most incomplete items, other zones shown as "ALSO:"); EXPEDITION tag is shown in the details panel only.
