@@ -511,7 +511,7 @@ function setupEvents() {
         t.setAttribute('aria-expanded', String(open));
         $('filterBar').hidden = !open;
     });
-    if (window.matchMedia('(max-width: 819px)').matches) {
+    if (window.matchMedia('(max-width: 819px), (max-height: 900px)').matches) {
         $('filterToggle').setAttribute('aria-expanded', 'false');
         $('filterBar').hidden = true;
     }
