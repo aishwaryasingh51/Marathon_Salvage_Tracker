@@ -242,3 +242,51 @@ test('converter parses Source strings', () => {
     assert.deepStrictEqual(r.sources, ['Lockdown Zone', 'Locked Room (Superior)']);
     assert.deepStrictEqual(parseSource('Cryo Archive, Locked Room (Prestige)').locations, [{ map: 'cryo-archive', zones: [] }]);
 });
+
+test('undo restores only the removed entry, keeping later edits', () => {
+    const before = L({ a: [1, 0], b: [5, 0] });
+    const after = MST.untrackItem(before, 'a');
+    const removed = MST.removedEntries(before, after);
+    assert.deepStrictEqual(Object.keys(removed), ['a']);
+    let cur = after;
+    for (let i = 0; i < 3; i++) cur = MST.addHave(cur, 'b', 1);
+    const restored = MST.restoreRemoved(cur, removed);
+    assert.deepStrictEqual(restored.a, { target: 1, have: 0 });
+    assert.deepStrictEqual(restored.b, { target: 5, have: 3 });
+    // clear-all then re-track one: undo does not overwrite it
+    const removedAll = MST.removedEntries(before, {});
+    const cur2 = MST.addHave(MST.trackItem({}, 'b'), 'b', 1);
+    const r2 = MST.restoreRemoved(cur2, removedAll);
+    assert.deepStrictEqual(r2.b, { target: 1, have: 1 });
+    assert.deepStrictEqual(r2.a, { target: 1, have: 0 });
+});
+
+test('prototype hardening: __proto__ in import, constructor/toString in share merge', () => {
+    const r = MST.parseImportJSON('{"list":{"__proto__":{"target":3,"have":1},"constructor":{"target":2,"have":0},"Bad Id":{"target":1,"have":0},"a":{"target":2,"have":1}}}');
+    assert.strictEqual(r.ok, true);
+    assert.deepStrictEqual(Object.keys(r.list), ['a']);
+    assert.strictEqual(Object.getPrototypeOf(r.list), Object.prototype);
+    assert.strictEqual({}.target, undefined);
+    const st = MST.normalizeState(JSON.parse('{"list":{"__proto__":{"target":9,"have":9}}}'));
+    assert.deepStrictEqual(Object.keys(st.list), []);
+    const m = MST.applyShare({ a: { target: 1, have: 0 } }, { constructor: { target: 2, have: 1 }, toString: { target: 3, have: 2 } }, 'merge');
+    assert.deepStrictEqual(m.constructor, { target: 2, have: 1 });
+    assert.deepStrictEqual(m.toString, { target: 3, have: 2 });
+    assert.strictEqual(Object.getPrototypeOf(m), Object.prototype);
+    assert.strictEqual(MST.decodeShare('constructor:1:1').ok, false);
+});
+
+test('isUnverified: empty or missing verified_by', () => {
+    assert.strictEqual(MST.isUnverified({ verified_by: [] }), true);
+    assert.strictEqual(MST.isUnverified({}), true);
+    assert.strictEqual(MST.isUnverified({ verified_by: ['https://x'] }), false);
+});
+
+test('items whose locations are all unknown maps land in GLOBAL', () => {
+    const d = mini();
+    d.items.push({ id: 'z', name: 'Zeta', aliases: [], rarity: 'Standard', factions: [], price: 1, description: '', locations: [{ map: 'gone-map', zones: [] }], sources: ['Tool Cart'], expedition: false, status: 'active', verified_by: [] });
+    const r = MST.rankMaps(L({ z: [1, 0] }), d);
+    assert.strictEqual(r.cards.length, 0);
+    assert.strictEqual(r.global.total, 1);
+    assert.strictEqual(r.global.groups[0].items[0].item.id, 'z');
+});

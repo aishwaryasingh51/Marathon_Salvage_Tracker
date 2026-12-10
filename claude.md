@@ -11,117 +11,32 @@ The app is inspired by the design in `Marathon Salvage Source.png`.
 ## Project Structure
 
 ```
-Marathon_Salvage_Tracker/
-├── index.html                  # Main HTML entry point
-├── style.css                   # All styling (vanilla CSS, brutalist theme)
-├── script.js                   # All application logic (search, tracking, ranking, persistence)
-├── marathon_salvage.json       # Salvage item database (generated from .xlsx)
-├── marathon_salvage.xlsx       # Original source data (Excel spreadsheet)
-├── Marathon_Bungie_Icon.svg    # Page favicon
-├── README.md                   # Public GitHub documentation
-└── claude.md                   # Assistant-focused project documentation (this file)
+index.html            # entry; loads lib.js (classic) then script.js (module)
+lib.js                # ALL pure logic, no DOM: globalThis.MST + module.exports
+script.js             # UI wiring only (rendering, events, intro, settings)
+features.css          # all v2 styles (loaded after style.css; style.css is the base look)
+style.css             # base brutalist theme
+smoothCursor.js/.css  # custom cursor (rAF stops when settled; off on touch/reduced motion)
+data/salvage.json     # schema v2 data (see docs/SCHEMA.md); hand-edited
+tools/validate-data.js   # node tools/validate-data.js [file]  (exit 1 + messages if invalid)
+tools/convert-legacy.js  # one-off: marathon_salvage.json -> data/salvage.json
+tests/*.test.js       # node:test suites
+marathon_salvage.json/.xlsx  # legacy, unused
 ```
 
----
+No npm, no bundler. Tests: `node --test tests/`. Validate data: `node tools/validate-data.js data/salvage.json`.
+Run locally: `python3 -m http.server 8765` (fetch needs HTTP).
 
-## Tech Stack
+## Data and persistence
 
-- **HTML5** — semantic structure, single `index.html` page
-- **Vanilla CSS** — no frameworks; uses CSS variables for theming
-- **Vanilla JavaScript** — no frameworks; uses `fetch`, `localStorage`, DOM APIs
-- **Google Fonts** — `Space Grotesk`, `JetBrains Mono`, `Orbitron` (mimicking the official Marathon UI fonts)
-- **Hosting** — designed for GitHub Pages (fully static, no server needed)
+- Data: `data/salvage.json`, schema v2 (docs/SCHEMA.md). Items keyed by kebab `id`; `locations` (map + zones) and `sources` (containers). Items with no `locations` appear in the GLOBAL card. Header shows `DATA // <game_version> <update_name>`.
+- Storage key `marathon_salvage_v2`: `{schema:2, list:{<id>:{target,have}}, settings:{squadShare:false,bootIntro:true,sound:false}}`.
+- Migration: on first load the old key `marathon_salvage_tracked` (names) is matched by name/alias to ids (target 1, have 0). The old key is never modified. Unknown ids stay in storage; a note shows "N items no longer in database" with a FORGET button.
+- All storage access is try/catch with an in-memory fallback.
 
----
+## Features (logic in lib.js, wired in script.js)
 
-## Data Model
-
-### Source: `marathon_salvage.json`
-
-Generated from `marathon_salvage.xlsx` via a one-time Python conversion:
-```bash
-python3 -c "import pandas as pd; df = pd.read_excel('marathon_salvage.xlsx'); df.to_json('marathon_salvage.json', orient='records')"
-```
-
-Each record has these fields:
-
-| Field           | Type   | Example                                                          |
-|-----------------|--------|------------------------------------------------------------------|
-| `Salvage Name`  | string | `"Alien Alloy"`                                                  |
-| `Rarity`        | string | `"Prestige"` (one of: Standard, Enhanced, Deluxe, Superior, Prestige) |
-| `Faction`       | string | `"Traxus, Mida, Sekiguchi"`                                     |
-| `Source`         | string | `"Cryo Archive, Locked Room (Prestige)"`                         |
-| `Price`          | number | `2500`                                                           |
-| `Description`   | string | `"An unusual material with metallic and biological properties."` |
-
-### If the Excel file is updated
-
-Re-run the conversion command above to regenerate `marathon_salvage.json`. The app reads from the JSON file at runtime.
-
----
-
-## Core Application Logic
-
-### Maps (Zones)
-
-There are exactly **4 maps** used for zone ranking:
-
-```javascript
-const MAPS = ["Perimeter", "Dire Marsh", "Outpost", "Cryo Archive"];
-```
-
-### Zone Matching
-
-An item is considered available on a map if the map name appears as a substring in the item's `Source` field (case-insensitive). For example:
-- Source `"Perimeter (Station), Munitions Crate"` → matches **Perimeter**
-- Source `"Dire Marsh (Complex, Maintenance), Outpost (Airfield)"` → matches **Dire Marsh** and **Outpost**
-
-### Best Zones Ranking
-
-Zone cards are sorted in **descending order** by the number of tracked items found on that map. Zones with 0 tracked items are **hidden entirely** — they only appear when at least one tracked item is found there.
-
-### Location Display (getLocationForMap)
-
-When an item appears inside a zone card, it extracts sub-locations directly relevant to that map to avoid redundancy (e.g., inside "Perimeter", it shows `Station` rather than `Perimeter (Station)`).
-
-The logic splits the item's location strings into:
-1. **Specific Zones**: Content inside parentheses exactly following the current map name. These map-specific zones are highlighted in the item's **rarity color** with a slightly larger font (`0.85rem` with `font-weight: 500`) to stand out instantly so players know exactly where to go. 
-2. **Global Sources**: Any loose locations that don't belong to a specific map name (e.g., `Munitions Crate`, `Lockdown Zone`). These are styled strictly in standard gray secondary text.
-
-These elements are stacked beneath the item name inside the tracker component.
-
-### Search
-
-The search input filters items by matching against:
-- `Salvage Name`
-- `Faction`
-- `Rarity`
-
-All matching is case-insensitive substring matching.
-
-### Adding Items
-
-- Click a search result to add it to the tracked list
-- Already-tracked items appear dimmed with a ✓ checkmark and are not re-addable
-- Adding an item triggers zone re-ranking and re-rendering
-
-### Removing Items
-
-- Click a tracked item **inside any zone card** to remove it globally from all zones
-- A red "✕ Remove" overlay appears on hover to indicate the action
-- To re-add a removed item, search for it again in the left pane
-
----
-
-## Persistence (localStorage)
-
-Tracked items are persisted using `localStorage` under the key `marathon_salvage_tracked`. The stored value is a JSON array of salvage name strings.
-
-- **Save**: On every add/remove, the current list of tracked item names is written to localStorage
-- **Load**: On page init (after JSON data loads), saved names are matched back to full item objects from the dataset
-- **Durability**: Survives page reloads, browser restarts, and computer restarts
-
----
+Quantities (-/+ target, +1 looted; complete when have >= target, excluded from ranking); clicking a tracked result untracks it; every removal has a 6s UNDO toast that re-inserts only the removed entries (later edits such as +1 LOOTED are kept); items with empty `verified_by` show an `UNVERIFIED` tag (results, zone rows, details, where details also says it is not yet confirmed); items whose locations are all unknown maps appear in GLOBAL; CLEAR COMPLETED / CLEAR ALL (2-step, 4s); map cards ranked by incomplete count then remaining qty with a `#1 DROP` badge, items grouped by zone (`ANYWHERE ON MAP` fallback); GLOBAL / CONTAINERS card grouped by source; filter bar (rarity, faction, map, tracked only, show retired) combined with search (also matches zone/source/alias); details footer bar (desktop) / bottom sheet (mobile); settings gear (Squad share off by default, boot intro, replay boot); share link `#list=id:target:have,...` always prompts REPLACE/MERGE/IGNORE; export/import JSON; intro skippable (click/Esc/Enter/Space), 6s failsafe, skipped under prefers-reduced-motion; `/` focuses search, Esc closes/clears; aria-live announcements; item text is only set via textContent. Touch: tapping a tracked row opens its controls incl. REMOVE; below 820px panes stack and the body scrolls.
 
 ## Rarity Color System
 
@@ -218,10 +133,7 @@ Then open `http://localhost:8000` in a browser.
 
 ## Future Considerations
 
-When adding new features or modifying this project, keep these principles in mind:
-
-- **No build tools**: This is a pure static site. Do not introduce npm, bundlers, or frameworks.
-- **Data changes**: If the salvage data changes, re-export `marathon_salvage.json` from the xlsx file.
-- **New maps**: Add new map names to the `MAPS` array in `script.js`. The ranking and source-parsing logic will handle them automatically.
-- **New rarities**: Add new rarity entries to both `RARITY_COLORS` in `script.js` and the corresponding `--rarity-*` CSS variable in `style.css`.
-- **Keep this file updated**: This `claude.md` must be updated whenever new features, logic changes, or structural modifications are made to the project.
+- No build tools: do not introduce npm, bundlers or frameworks.
+- New data goes in `data/salvage.json`; run the validator and tests before committing.
+- New rarities: add to `RARITIES` in lib.js, `RARITY_COLORS` in script.js and a `--rarity-*` var.
+- Keep this file updated when structure or behaviour changes.

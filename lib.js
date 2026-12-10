@@ -10,6 +10,10 @@
     const STATUSES = ['active', 'retired'];
     const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
     const MAX_QTY = 999;
+    const hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    const SAFE_ID = /^[a-z0-9-]+$/;
+    const BAD_KEYS = ['__proto__', 'constructor', 'prototype'];
+    const safeId = (id) => typeof id === 'string' && SAFE_ID.test(id) && !BAD_KEYS.includes(id);
     const ANYWHERE = 'ANYWHERE ON MAP';
     const NO_SOURCE = 'OTHER';
 
@@ -135,8 +139,8 @@
         if (!isObj(raw)) return st;
         if (isObj(raw.list)) {
             Object.keys(raw.list).forEach((id) => {
-                const e = sanitizeEntry(raw.list[id]);
-                if (e && id) st.list[id] = e;
+                const e = hasOwn(raw.list, id) ? sanitizeEntry(raw.list[id]) : null;
+                if (e && safeId(id)) st.list[id] = e;
             });
         }
         if (isObj(raw.settings)) {
@@ -230,6 +234,21 @@
         return n;
     }
 
+    /** Entries present in `before` but absent from `after` (what a removal took away). */
+    function removedEntries(before, after) {
+        const out = {};
+        Object.keys(before).forEach((id) => { if (!hasOwn(after, id)) out[id] = before[id]; });
+        return out;
+    }
+    /** Undo a removal: re-insert only the removed entries, never overwriting entries that exist now. */
+    function restoreRemoved(current, removed) {
+        const out = Object.assign({}, current);
+        Object.keys(removed).forEach((id) => { if (!hasOwn(out, id)) out[id] = removed[id]; });
+        return out;
+    }
+    /** True when no source has confirmed the item (empty/missing verified_by). */
+    function isUnverified(item) { return !!item && !(Array.isArray(item.verified_by) && item.verified_by.length > 0); }
+
     /* ---------- ranking / zone grouping ---------- */
     function sortByName(a, b) { return a.item.name.localeCompare(b.item.name); }
 
@@ -275,6 +294,7 @@
      *  Rank: incomplete tracked count desc, then total remaining qty desc, then data order. */
     function rankMaps(list, data) {
         const rows = trackedRows(list, data);
+        const idx = buildIndex(data);
         const cards = [];
         (data.maps || []).forEach((m, order) => {
             const hits = rows.filter((r) => (r.item.locations || []).some((l) => l.map === m.id));
@@ -292,7 +312,8 @@
         cards.sort((a, b) => b.incomplete - a.incomplete || b.remaining - a.remaining || a.order - b.order);
         if (cards.length && cards[0].incomplete > 0) cards[0].top = true;
 
-        const globalRows = rows.filter((r) => !(r.item.locations && r.item.locations.length));
+        // no location, or every location points at a map we don't know: keep it visible in GLOBAL
+        const globalRows = rows.filter((r) => !(r.item.locations || []).some((l) => idx.maps.has(l.map)));
         let global = null;
         if (globalRows.length) {
             const g = new Map();
@@ -370,7 +391,7 @@
         const list = {};
         for (const part of s.split(',')) {
             const m = /^([a-z0-9]+(?:-[a-z0-9]+)*):(\d{1,3}):(\d{1,3})$/.exec(part);
-            if (!m) return { ok: false, error: 'bad entry' };
+            if (!m || !safeId(m[1])) return { ok: false, error: 'bad entry' };
             const e = sanitizeEntry({ target: +m[2], have: +m[3] });
             list[m[1]] = e;
         }
@@ -389,7 +410,7 @@
         if (mode === 'replace') return Object.assign({}, incoming);
         const out = Object.assign({}, current);
         Object.keys(incoming).forEach((id) => {
-            out[id] = out[id]
+            out[id] = hasOwn(out, id)
                 ? { target: Math.max(out[id].target, incoming[id].target), have: Math.max(out[id].have, incoming[id].have) }
                 : incoming[id];
         });
@@ -415,7 +436,7 @@
     const api = {
         SCHEMA, STORAGE_KEY, LEGACY_KEY, RARITIES, STATUSES, MAX_QTY, ANYWHERE, DEFAULT_SETTINGS,
         slugify, validateData, buildIndex, defaultState, normalizeState, migrateLegacyNames, unknownIds,
-        createStore, isComplete, remaining, trackItem, untrackItem, setTarget, adjustTarget, addHave, clearCompleted,
+        createStore, isComplete, remaining, trackItem, untrackItem, setTarget, adjustTarget, addHave, clearCompleted, removedEntries, restoreRemoved, isUnverified,
         rankMaps, groupByZone, filterOptions, filterItems, encodeShare, decodeShare, shareUrl, parseShareHash,
         applyShare, exportJSON, parseImportJSON, versionLabel
     };
