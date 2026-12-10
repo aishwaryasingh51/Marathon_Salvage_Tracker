@@ -21,6 +21,9 @@ data/salvage.json     # schema v2 data (see docs/SCHEMA.md); hand-edited
 tools/validate-data.js   # node tools/validate-data.js [file]  (exit 1 + messages if invalid)
 tools/convert-legacy.js  # one-off: marathon_salvage.json -> data/salvage.json
 tests/*.test.js       # node:test suites
+manifest.webmanifest  # PWA manifest (relative URLs only)
+sw.js                 # service worker (site root)
+icons/                # icon-192/512, icon-maskable-512, apple-touch-icon-180 (PNG)
 marathon_salvage.json/.xlsx  # legacy, unused
 ```
 
@@ -37,6 +40,16 @@ Run locally: `python3 -m http.server 8765` (fetch needs HTTP).
 ## Features (logic in lib.js, wired in script.js)
 
 Quantities (-/+ target, +1 looted; complete when have >= target, excluded from ranking); clicking a tracked result untracks it; every removal has a 6s UNDO toast that re-inserts only the removed entries (later edits such as +1 LOOTED are kept); items with empty `verified_by` show an `UNVERIFIED` tag (results, zone rows, details, where details also says it is not yet confirmed); items whose locations are all unknown maps appear in GLOBAL; CLEAR COMPLETED / CLEAR ALL (2-step, 4s); map cards ranked by incomplete count then remaining qty with a `#1 DROP` badge, items grouped by zone (`ANYWHERE ON MAP` fallback); GLOBAL / CONTAINERS card grouped by source; filter bar (rarity, faction, map, tracked only, show retired) combined with search (also matches zone/source/alias); details footer bar (desktop) / bottom sheet (mobile); settings gear (Squad share off by default, boot intro, replay boot); share link `#list=id:target:have,...` always prompts REPLACE/MERGE/IGNORE; export/import JSON; intro skippable (click/Esc/Enter/Space), 6s failsafe, skipped under prefers-reduced-motion; `/` focuses search, Esc closes/clears; aria-live announcements; item text is only set via textContent. Touch: tapping a tracked row opens its controls incl. REMOVE; below 820px panes stack and the body scrolls.
+
+## PWA (installable web app)
+
+- Files: `manifest.webmanifest`, `sw.js`, `icons/*.png`, registration + install button logic at the end of `script.js`, install block (`#installBlock`) in the settings panel, safe-area CSS at the end of `features.css`.
+- All URLs are relative: the site lives at a GitHub Pages subpath (`/Marathon_Salvage_Tracker/`) and at localhost root.
+- Caching (`sw.js`): precache of the app shell, item by item (a missing file never breaks install). Navigations and `data/salvage.json` are network-first with cache fallback (deploys land when online); other same-origin GETs are stale-while-revalidate; cross-origin (Google Fonts) is never touched; range requests and 206 responses are never cached; the `.webm` intro is not precached (cached only if a full 200 is fetched). Offline with nothing cached shows a tiny inline page.
+- **Cache bump rule:** change `CACHE` in `sw.js` (`mst-v1` -> `mst-v2`) whenever the PRECACHE list changes. Old `mst-*` caches are deleted on activate.
+- `?nosw` in the URL skips registration (debugging).
+- **Kill switch:** if the worker ever misbehaves, ship an `sw.js` containing only: `self.addEventListener('install',()=>self.skipWaiting()); self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())await caches.delete(k);await self.registration.unregister();for(const c of await self.clients.matchAll())c.navigate(c.url);})()));` Browsers re-fetch sw.js, so clients self-clean on next visit; then remove the registration code from `script.js`.
+- Install UX: Chromium shows INSTALL APP after `beforeinstallprompt`; Safari shows a Share -> Add to Dock/Home Screen hint; hidden when already standalone.
 
 ## Rarity Color System
 

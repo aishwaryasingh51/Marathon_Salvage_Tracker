@@ -300,3 +300,22 @@ html.no-custom-cursor #cursor-primary, html.no-custom-cursor #cursor-secondary {
     .app-container { padding: 8px; }
     .modal-panel { padding: 14px; }
 }
+
+/* ---- PWA install UX ---- */
+.install-block { border-top: 1px dashed var(--border-color); padding-top: 14px; }
+.install-hint { color: var(--text-secondary); text-transform: uppercase; }
+
+/* ---- standalone: respect safe-area insets (notch / home indicator) ---- */
+@media (display-mode: standalone) {
+    body {
+        padding-top: env(safe-area-inset-top);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+    .details-panel {
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
+        padding-left: calc(24px + env(safe-area-inset-left));
+        height: calc(132px + env(safe-area-inset-bottom));
+    }
+    .toast { bottom: calc(152px + env(safe-area-inset-bottom)); }
+}
