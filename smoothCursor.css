@@ -1,4 +1,5 @@
-* { cursor: none !important; }
+/* Native cursor is hidden only while the JS-driven custom cursor is active. */
+html.custom-cursor-on, html.custom-cursor-on * { cursor: none !important; }
 
 #cursor-primary,
 #cursor-secondary {

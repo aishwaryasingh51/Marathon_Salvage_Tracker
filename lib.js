@@ -17,7 +17,20 @@
     const ANYWHERE = 'ANYWHERE ON MAP';
     const NO_SOURCE = 'OTHER';
 
-    const DEFAULT_SETTINGS = Object.freeze({ squadShare: false, bootIntro: true, sound: false });
+    const DEFAULT_SETTINGS = Object.freeze({ squadShare: false, bootIntro: true, sound: false, customCursor: true });
+    // Throttle detection (e.g. Safari Low Power Mode caps rAF near 30fps).
+    const THROTTLE_MEDIAN_MS = 25, RECOVER_MEDIAN_MS = 20, IDLE_GAP_MS = 100, DETECT_FRAMES = 24, PROBE_FRAMES = 12, PROBE_INTERVAL_MS = 5000, WARMUP_FRAMES = 3;
+    function median(arr) {
+        if (!Array.isArray(arr) || !arr.length) return 0;
+        const a = arr.slice().sort((x, y) => x - y), m = a.length >> 1;
+        return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+    }
+    // True when active frames run at ~40fps or slower. Idle gaps (>100ms) are ignored.
+    function isThrottled(deltas, limit) {
+        const d = (deltas || []).filter((x) => x > 0 && x <= IDLE_GAP_MS);
+        if (!d.length) return false;
+        return median(d) > (limit == null ? THROTTLE_MEDIAN_MS : limit);
+    }
 
     function slugify(s) {
         return String(s == null ? '' : s).toLowerCase().replace(/&/g, ' and ')
@@ -448,7 +461,8 @@
     }
 
     const api = {
-        SCHEMA, STORAGE_KEY, LEGACY_KEY, RARITIES, STATUSES, MAX_QTY, ANYWHERE, DEFAULT_SETTINGS,
+        SCHEMA, STORAGE_KEY, LEGACY_KEY, median, isThrottled, THROTTLE_MEDIAN_MS, RECOVER_MEDIAN_MS, IDLE_GAP_MS, DETECT_FRAMES, PROBE_FRAMES, PROBE_INTERVAL_MS, WARMUP_FRAMES,
+        RARITIES, STATUSES, MAX_QTY, ANYWHERE, DEFAULT_SETTINGS,
         slugify, validateData, buildIndex, defaultState, normalizeState, migrateLegacyNames, unknownIds,
         createStore, isComplete, remaining, trackItem, untrackItem, setTarget, adjustTarget, addHave, clearCompleted, removedEntries, restoreRemoved, isUnverified,
         rankMaps, groupByZone, filterOptions, filterItems, encodeShare, decodeShare, shareUrl, parseShareHash,

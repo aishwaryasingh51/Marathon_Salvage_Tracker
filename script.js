@@ -1,5 +1,5 @@
 // UI wiring only. All logic lives in lib.js (globalThis.MST).
-import { initCursor } from './smoothCursor.js';
+import { initCursor, setCursorEnabled } from './smoothCursor.js';
 
 const MST = globalThis.MST;
 const RARITY_COLORS = {
@@ -316,6 +316,8 @@ function updateFilterCount() {
 function applySettingsUI() {
     $('optSquad').checked = state.settings.squadShare;
     $('optIntro').checked = state.settings.bootIntro;
+    $('optCursor').checked = state.settings.customCursor;
+    setCursorEnabled(state.settings.customCursor);
     $('shareBlock').hidden = !state.settings.squadShare;
 }
 
@@ -373,6 +375,7 @@ function setupSettings() {
     $('settingsClose').addEventListener('click', closeSettings);
     $('optSquad').addEventListener('change', (e) => { state.settings.squadShare = e.target.checked; persist(); applySettingsUI(); });
     $('optIntro').addEventListener('change', (e) => { state.settings.bootIntro = e.target.checked; persist(); });
+    $('optCursor').addEventListener('change', (e) => { state.settings.customCursor = e.target.checked; persist(); applySettingsUI(); });
     $('replayBootBtn').addEventListener('click', () => { closeSettings(); startIntro(true); });
     $('copyLinkBtn').addEventListener('click', async () => {
         if (!Object.keys(state.list).length) return showToast('LIST IS EMPTY');

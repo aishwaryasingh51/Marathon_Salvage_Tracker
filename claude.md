@@ -33,7 +33,7 @@ Run locally: `python3 -m http.server 8765` (fetch needs HTTP).
 ## Data and persistence
 
 - Data: `data/salvage.json`, schema v2 (docs/SCHEMA.md). Items keyed by kebab `id`; `locations` (map + zones) and `sources` (containers). Items with no `locations` appear in the GLOBAL card. Header shows `DATA // <game_version> <update_name>`.
-- Storage key `marathon_salvage_v2`: `{schema:2, list:{<id>:{target,have}}, settings:{squadShare:false,bootIntro:true,sound:false}}`.
+- Storage key `marathon_salvage_v2`: `{schema:2, list:{<id>:{target,have}}, settings:{squadShare:false,bootIntro:true,sound:false,customCursor:true}}`.
 - Migration: on first load the old key `marathon_salvage_tracked` (names) is matched by name/alias to ids (target 1, have 0). The old key is never modified. Unknown ids stay in storage; a note shows "N items no longer in database" with a FORGET button.
 - All storage access is try/catch with an in-memory fallback.
 
@@ -50,6 +50,14 @@ Quantities (-/+ target, +1 looted; complete when have >= target, excluded from r
 - `?nosw` in the URL skips registration (debugging).
 - **Kill switch:** if the worker ever misbehaves, ship an `sw.js` containing only: `self.addEventListener('install',()=>self.skipWaiting()); self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())await caches.delete(k);await self.registration.unregister();for(const c of await self.clients.matchAll())c.navigate(c.url);})()));` Browsers re-fetch sw.js, so clients self-clean on next visit; then remove the registration code from `script.js`.
 - Install UX: Chromium shows INSTALL APP after `beforeinstallprompt`; Safari shows a Share -> Add to Dock/Home Screen hint; hidden when already standalone.
+
+## Custom cursor
+
+- `smoothCursor.css` hides the native cursor only under `html.custom-cursor-on`; without that class the native cursor shows. The class is set by `smoothCursor.js` only while the custom cursor is actually running.
+- Off entirely for coarse pointer, reduced motion, or the Settings toggle **CUSTOM CURSOR** (`settings.customCursor`, default on; `setCursorEnabled()` is called from `script.js`).
+- Throttle fallback (Safari Low Power Mode caps rAF/pointer events near 30fps): during movement the rAF loop collects frame deltas (first 3 frames after each loop restart and gaps over 100ms ignored). Over 24 frames, median delta over 25ms (about 40fps or less) switches to FALLBACK: `custom-cursor-on` removed, dot and ring hidden, loop stopped.
+- Recovery: in fallback, pointermove (at most once per 5s) or `visibilitychange` to visible runs a 12-frame rAF probe; median at most 20ms restores the custom cursor. Pure helpers `median`, `isThrottled` and the constants live in `lib.js` (tested).
+- Thresholds are hysteresis: 25ms to drop (30fps = 33ms, 60fps = 17ms, so clear of both) and 20ms to recover, so borderline displays do not flap.
 
 ## Rarity Color System
 

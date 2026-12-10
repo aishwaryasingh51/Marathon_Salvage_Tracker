@@ -318,3 +318,24 @@ test('multi-zone items are not double counted in card or group counts', () => {
     assert.strictEqual(per.groups.reduce((n, g) => n + g.items.length, 0), 2);
     assert.ok(per.groups.every((g) => g.label.endsWith('(' + g.items.length + ')')));
 });
+
+test('throttle detection: median and isThrottled', () => {
+    const sixty = Array(24).fill(16.7);
+    const thirty = Array(24).fill(33.3);
+    assert.strictEqual(MST.median([3, 1, 2]), 2);
+    assert.strictEqual(MST.median([1, 2, 3, 4]), 2.5);
+    assert.strictEqual(MST.median([]), 0);
+    assert.strictEqual(MST.isThrottled(sixty), false);
+    assert.strictEqual(MST.isThrottled(thirty), true);
+    // idle gaps over 100ms are ignored, so they cannot flip the verdict either way
+    const gaps = sixty.slice(0, 14).concat([500, 800, 2000, 150, 400, 1200, 300, 250, 900, 700]);
+    assert.strictEqual(MST.isThrottled(gaps), false);
+    assert.strictEqual(MST.isThrottled([500, 900]), false);
+    assert.strictEqual(MST.isThrottled(Array(12).fill(22), MST.RECOVER_MEDIAN_MS), true);
+});
+
+test('settings: customCursor defaults on and normalizes', () => {
+    assert.strictEqual(MST.defaultState().settings.customCursor, true);
+    assert.strictEqual(MST.normalizeState({ settings: {} }).settings.customCursor, true);
+    assert.strictEqual(MST.normalizeState({ settings: { customCursor: false } }).settings.customCursor, false);
+});
