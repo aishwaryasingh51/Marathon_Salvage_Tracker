@@ -233,9 +233,6 @@ button.result-item.retired .item-name { text-decoration: line-through; }
 }
 
 /* ---- cursor off on touch / reduced motion ---- */
-html.no-custom-cursor * { cursor: auto !important; }
-html.no-custom-cursor button, html.no-custom-cursor [role="button"], html.no-custom-cursor label { cursor: pointer !important; }
-html.no-custom-cursor #cursor-primary, html.no-custom-cursor #cursor-secondary { display: none; }
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
     * { cursor: auto !important; }
     #cursor-primary, #cursor-secondary { display: none !important; }
