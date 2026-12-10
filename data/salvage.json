@@ -707,9 +707,10 @@
       "description": "Hardened solid-state data cartridge retaining unencrypted colony-era telemetry.",
       "locations": [
         {
-          "map": "perimeter",
+          "map": "dire-marsh",
           "zones": [
-            "South Relay"
+            "Algae Ponds",
+            "AI Uplink"
           ]
         }
       ],
