@@ -19,8 +19,11 @@ export function initCursor() {
     let visible = false;
     let running = false;
     let enabled = false;
+    let lastX = NaN;
+    let lastY = NaN;
 
     function onMove(e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         mouse.x = e.clientX;
         mouse.y = e.clientY;
         if (!visible) {
@@ -30,6 +33,8 @@ export function initCursor() {
             primary.style.opacity = '1';
             secondary.style.opacity = '1';
         }
+        // Primary dot follows the pointer with zero frame lag.
+        primary.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0) translate(-50%, -50%)`;
         start();
     }
     function onLeave() {
@@ -58,10 +63,13 @@ export function initCursor() {
         const settled = Math.abs(mouse.x - trail.x) < SETTLE_DISTANCE && Math.abs(mouse.y - trail.y) < SETTLE_DISTANCE;
         if (settled) { trail.x = mouse.x; trail.y = mouse.y; }
 
-        primary.style.transform = `translate(${mouse.x}px, ${mouse.y}px) translate(-50%, -50%)`;
-        secondary.style.transform = `translate(${trail.x}px, ${trail.y}px) translate(-50%, -50%)`;
+        // Only the trailing ring is written per frame, and only when its position changed.
+        if (trail.x !== lastX || trail.y !== lastY) {
+            lastX = trail.x; lastY = trail.y;
+            secondary.style.transform = `translate3d(${trail.x}px, ${trail.y}px, 0) translate(-50%, -50%)`;
+        }
 
-        if (settled || !enabled) { running = false; return; } // loop stops until next mousemove
+        if (settled || !enabled) { running = false; return; } // loop stops until next pointermove
         requestAnimationFrame(frame);
     }
     function start() {
@@ -75,7 +83,7 @@ export function initCursor() {
         if (enabled) return;
         enabled = true;
         root.classList.remove('no-custom-cursor');
-        document.addEventListener('mousemove', onMove);
+        document.addEventListener('pointermove', onMove, { passive: true });
         el.addEventListener('mouseleave', onLeave);
         el.addEventListener('mouseenter', onEnter);
         document.addEventListener('mouseover', onOver);
@@ -86,7 +94,7 @@ export function initCursor() {
     function disable() {
         enabled = false;
         root.classList.add('no-custom-cursor');
-        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('pointermove', onMove);
         el.removeEventListener('mouseleave', onLeave);
         el.removeEventListener('mouseenter', onEnter);
         document.removeEventListener('mouseover', onOver);

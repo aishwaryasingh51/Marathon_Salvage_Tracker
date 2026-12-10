@@ -10,6 +10,8 @@
     opacity: 0;
     transition: opacity 0.3s ease;
     will-change: transform;
+    contain: layout style; /* not paint: it would clip the box-shadow glow */
+    backface-visibility: hidden;
 }
 
 #cursor-primary {
