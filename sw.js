@@ -1,6 +1,6 @@
 /* Marathon Salvage Tracker service worker.
    BUMP CACHE when the precache list below changes (see claude.md, PWA section). */
-const CACHE = 'mst-v1';
+const CACHE = 'mst-v2';
 const PRECACHE = [
     './', 'index.html', 'style.css', 'features.css', 'smoothCursor.css', 'smoothCursor.js',
     'lib.js', 'script.js', 'data/salvage.json', 'manifest.webmanifest',
@@ -62,7 +62,7 @@ self.addEventListener('fetch', (event) => {
     if (req.headers.has('range')) return; // media range requests go straight to the network
     if (req.mode === 'navigate') {
         event.respondWith(networkFirst(req, './'));
-    } else if (url.pathname.endsWith('/data/salvage.json')) {
+    } else if (url.pathname.endsWith('/data/salvage.json') || /\.(js|css|webmanifest)$/.test(url.pathname)) {
         event.respondWith(networkFirst(req));
     } else {
         event.respondWith(staleWhileRevalidate(req, event));
