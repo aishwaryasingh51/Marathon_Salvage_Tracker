@@ -266,6 +266,7 @@ html.no-custom-cursor #cursor-primary, html.no-custom-cursor #cursor-secondary {
     .search-pane header p { margin-bottom: 12px; }
     .header-meta { margin-top: -4px; }
     .marathon-logo-img { max-width: 240px; }
+    .search-pane header h1 { max-width: 240px; font-size: 1.15rem; }
     .scroll-area { flex: none; height: 45vh; }
     .filter-bar { max-height: none; }
     .tracker-pane { flex: none; overflow: visible; padding: 16px; }

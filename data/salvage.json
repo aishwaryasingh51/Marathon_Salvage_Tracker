@@ -62,7 +62,7 @@
   "sources": [
     "Arms Locker",
     "Bioprinter",
-    "Compiler Boss",
+    "Compiler",
     "Core Storage",
     "Grassy Areas",
     "Lockdown Zone",
@@ -74,6 +74,7 @@
     "Priority Hostiles",
     "Tool Cart",
     "UESC Incursion",
+    "UESC Intercept",
     "UESC Supply Drop",
     "UESC Units"
   ],
@@ -83,884 +84,1683 @@
       "name": "Unstable Biomass",
       "aliases": [],
       "rarity": "Standard",
-      "factions": ["CyberAcme", "NuCaloric"],
+      "factions": [
+        "CyberAcme",
+        "NuCaloric"
+      ],
       "price": 10,
       "description": "Unclassified organic matter whose cellular lattice has degraded beyond standard stabilization.",
       "locations": [
-        { "map": "perimeter", "zones": ["Hauler", "Overflow"] },
-        { "map": "dire-marsh", "zones": ["Algae Ponds", "Greenhouse"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Hauler",
+            "Overflow"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Algae Ponds",
+            "Greenhouse"
+          ]
+        }
       ],
       "sources": [],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/unstable-biomass",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/unstable-biomass"
+      ]
     },
     {
       "id": "unstable-diode",
       "name": "Unstable Diode",
       "aliases": [],
       "rarity": "Standard",
-      "factions": ["CyberAcme", "Sekiguchi"],
+      "factions": [
+        "CyberAcme",
+        "Sekiguchi"
+      ],
       "price": 10,
       "description": "Decayed semiconductor junction exhibiting erratic current leakage at the molecular level.",
       "locations": [
-        { "map": "perimeter", "zones": ["North Relay", "South Relay"] },
-        { "map": "outpost", "zones": ["Flight Control", "Dormitories"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "North Relay",
+            "South Relay"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Flight Control",
+            "Dormitories"
+          ]
+        }
       ],
       "sources": [],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/unstable-diode",
+        "https://marathonmeta.gg/salvage"
+      ]
     },
     {
       "id": "unstable-gel",
       "name": "Unstable Gel",
       "aliases": [],
       "rarity": "Standard",
-      "factions": ["CyberAcme", "Arachne"],
+      "factions": [
+        "CyberAcme",
+        "Arachne"
+      ],
       "price": 10,
       "description": "Polymerized resorcinol-formaldehyde suspension compromised by structural phase drift.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Bio-Research"] },
-        { "map": "outpost", "zones": ["Processing", "Orientation"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Bio-Research"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Processing",
+            "Orientation"
+          ]
+        }
       ],
       "sources": [],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/unstable-gel",
+        "https://marathonmeta.gg/salvage"
+      ]
     },
     {
       "id": "unstable-gunmetal",
       "name": "Unstable Gunmetal",
       "aliases": [],
       "rarity": "Standard",
-      "factions": ["CyberAcme", "Traxus"],
+      "factions": [
+        "CyberAcme",
+        "Traxus"
+      ],
       "price": 10,
       "description": "Weathered bronze-tin alloy fragment suffering from lattice-level embrittlement.",
       "locations": [
-        { "map": "perimeter", "zones": ["Station"] },
-        { "map": "dire-marsh", "zones": ["AI Uplink", "Maintenance"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Station"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "AI Uplink",
+            "Maintenance"
+          ]
+        }
       ],
       "sources": [],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/unstable-gunmetal",
+        "https://marathonmeta.gg/salvage"
+      ]
     },
     {
       "id": "unstable-lead",
       "name": "Unstable Lead",
       "aliases": [],
       "rarity": "Standard",
-      "factions": ["CyberAcme", "MIDA"],
+      "factions": [
+        "CyberAcme",
+        "MIDA"
+      ],
       "price": 10,
       "description": "Dense shielding slug whose crystalline structure has begun to fracture under ambient exposure.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Quarantine", "Complex"] },
-        { "map": "outpost", "zones": ["Airfield"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Quarantine",
+            "Complex"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Airfield"
+          ]
+        }
       ],
       "sources": [],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/unstable-lead",
+        "https://marathonmeta.gg/salvage"
+      ]
     },
     {
       "id": "altered-wire",
       "name": "Altered Wire",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["Traxus"],
+      "factions": [
+        "Traxus"
+      ],
       "price": 50,
       "description": "Conductive cabling warped by anomalous field exposure, producing transient superconductive spikes.",
       "locations": [
-        { "map": "perimeter", "zones": ["Station"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Station"
+          ]
+        }
       ],
-      "sources": ["Munitions Crate", "Locked Room (Deluxe)"],
+      "sources": [
+        "Munitions Crate",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/altered-wire",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/altered-wire"
+      ]
     },
     {
       "id": "aluminum-rods",
       "name": "Aluminum Rods",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["Traxus"],
+      "factions": [
+        "CyberAcme",
+        "NuCaloric",
+        "Traxus"
+      ],
       "price": 10,
       "description": "Extruded light-alloy stock milled for field chassis reinforcement and utility fabrication.",
       "locations": [
-        { "map": "perimeter", "zones": ["Station", "Hauler"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Station",
+            "Hauler"
+          ]
+        }
       ],
-      "sources": ["Arms Locker"],
+      "sources": [
+        "Arms Locker"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg", "https://www.shacknews.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/aluminum-rods",
+        "https://marathonmeta.gg/salvage"
+      ]
     },
     {
       "id": "basic-xerogel",
       "name": "Basic Xerogel",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["NuCaloric", "CyberAcme"],
+      "factions": [
+        "NuCaloric",
+        "Traxus"
+      ],
       "price": 10,
       "description": "Desiccated porous matrix valued for thermal insulation and lightweight biochemical buffering.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Quarantine", "Greenhouse"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Quarantine",
+            "Greenhouse"
+          ]
+        }
       ],
-      "sources": ["Tool Cart"],
+      "sources": [
+        "Tool Cart"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg", "https://www.shacknews.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/basic-xerogel",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/basic-xerogel"
+      ]
     },
     {
       "id": "carbon-wire",
       "name": "Carbon Wire",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["Traxus"],
+      "factions": [
+        "NuCaloric",
+        "Traxus"
+      ],
       "price": 10,
       "description": "High-tensile carbon-filament cable engineered for low-mass power and signal routing.",
       "locations": [
-        { "map": "perimeter", "zones": ["Hauler", "South Relay"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Hauler",
+            "South Relay"
+          ]
+        }
       ],
-      "sources": ["Munitions Crate"],
+      "sources": [
+        "Munitions Crate"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg", "https://www.shacknews.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/carbon-wire",
+        "https://marathonmeta.gg/salvage"
+      ]
     },
     {
       "id": "deimosite-rods",
       "name": "Deimosite Rods",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["Traxus"],
+      "factions": [
+        "Traxus"
+      ],
       "price": 50,
       "description": "Heavy-gauge structural rods refined from ore extracted in Deimos deep-core operations.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Maintenance"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Maintenance"
+          ]
+        }
       ],
-      "sources": ["Arms Locker"],
+      "sources": [
+        "Arms Locker"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/deimosite-rods",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/deimosite-rods"
+      ]
     },
     {
       "id": "dermachem-pack",
       "name": "Dermachem Pack",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["NuCaloric"],
+      "factions": [
+        "NuCaloric"
+      ],
       "price": 50,
       "description": "Sealed reagent pouch that bonds a flexible, bio-conductive dermal layer onto synthetic surfaces.",
       "locations": [
-        { "map": "outpost", "zones": ["Pinwheel Base"] }
+        {
+          "map": "outpost",
+          "zones": [
+            "Pinwheel Base"
+          ]
+        }
       ],
-      "sources": ["Medical Cabinet"],
+      "sources": [
+        "Medical Cabinet"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/dermachem-pack",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/dermachem-pack"
+      ]
     },
     {
       "id": "drone-node",
       "name": "Drone Node",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["Arachne"],
+      "factions": [
+        "Arachne"
+      ],
       "price": 50,
       "description": "Compact autonomous logic module salvaged from a tactical reconnaissance unit.",
       "locations": [
-        { "map": "outpost", "zones": ["Orientation", "Pinwheel Base", "Processing"] }
+        {
+          "map": "outpost",
+          "zones": [
+            "Orientation",
+            "Pinwheel Base",
+            "Processing"
+          ]
+        }
       ],
-      "sources": ["Tool Cart"],
+      "sources": [
+        "Tool Cart"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/drone-node",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/drone-node"
+      ]
     },
     {
       "id": "drone-resin",
       "name": "Drone Resin",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["Arachne"],
+      "factions": [
+        "Arachne"
+      ],
       "price": 50,
       "description": "Fast-curing industrial polymer formulated for rapid airframe and actuator bonding.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Bio-Research"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Bio-Research"
+          ]
+        }
       ],
-      "sources": ["Tool Cart"],
+      "sources": [
+        "Tool Cart"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/drone-resin",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/drone-resin"
+      ]
     },
     {
       "id": "dynamic-compounds",
       "name": "Dynamic Compounds",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["MIDA"],
+      "factions": [
+        "MIDA"
+      ],
       "price": 50,
       "description": "Modular energetic precursor pellets prized for low weight and clean chemical reclamation.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Complex"] },
-        { "map": "outpost", "zones": ["Airfield", "Pinwheel Base"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Complex"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Airfield",
+            "Pinwheel Base"
+          ]
+        }
       ],
-      "sources": ["Munitions Crate"],
+      "sources": [
+        "Munitions Crate"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/dynamic-compounds",
+        "https://marathonmeta.gg/salvage"
+      ]
     },
     {
       "id": "epoxy-resin",
       "name": "Epoxy Resin",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["Arachne", "Traxus"],
+      "factions": [
+        "NuCaloric",
+        "Traxus"
+      ],
       "price": 30,
       "description": "Two-part structural thermoset adhesive used to seal composite housings against Tau Ceti weather.",
       "locations": [
-        { "map": "perimeter", "zones": ["Station"] },
-        { "map": "outpost", "zones": ["Processing"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Complex",
+            "Algae Ponds"
+          ]
+        }
       ],
-      "sources": ["Tool Cart"],
+      "sources": [
+        "Tool Cart"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/epoxy-resin",
+        "https://marathonmeta.gg/salvage"
+      ]
     },
     {
       "id": "fractal-circuit",
       "name": "Fractal Circuit",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["Sekiguchi"],
+      "factions": [
+        "Sekiguchi"
+      ],
       "price": 50,
       "description": "Self-similar micro-architecture wafer that scales clock throughput and cache density together.",
       "locations": [
-        { "map": "perimeter", "zones": ["North Relay"] },
-        { "map": "outpost", "zones": ["Flight Control", "Dormitories", "Pinwheel Base"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "North Relay"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Flight Control",
+            "Dormitories",
+            "Pinwheel Base"
+          ]
+        }
       ],
-      "sources": ["Core Storage"],
+      "sources": [
+        "Core Storage"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/fractal-circuit",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/fractal-circuit"
+      ]
     },
     {
       "id": "plasma-filament",
       "name": "Plasma Filament",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["Traxus"],
+      "factions": [
+        "Traxus"
+      ],
       "price": 50,
       "description": "Standardized high-energy feedstock spooled for rapid field bioprinting.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["AI Uplink"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "AI Uplink"
+          ]
+        }
       ],
-      "sources": ["Bioprinter"],
+      "sources": [
+        "Bioprinter"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/plasma-filament",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/plasma-filament"
+      ]
     },
     {
       "id": "reclaimed-biostripping",
       "name": "Reclaimed Biostripping",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["NuCaloric"],
+      "factions": [
+        "CyberAcme",
+        "NuCaloric",
+        "Traxus"
+      ],
       "price": 50,
       "description": "Elastomeric gasket material processed from recycled colony bio-waste.",
       "locations": [
-        { "map": "perimeter", "zones": ["Hauler"] },
-        { "map": "dire-marsh", "zones": ["Algae Ponds"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Hauler"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Algae Ponds"
+          ]
+        }
       ],
-      "sources": ["Arms Locker"],
+      "sources": [
+        "Arms Locker"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/reclaimed-biostripping",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/reclaimed-biostripping"
+      ]
     },
     {
       "id": "sparkleaf",
       "name": "Sparkleaf",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["NuCaloric"],
+      "factions": [
+        "NuCaloric"
+      ],
       "price": 50,
       "description": "Silica-rich Tau Ceti flora harvested for industrial abrasives and optical-grade precursors.",
       "locations": [
-        { "map": "perimeter", "zones": ["Overflow"] },
-        { "map": "dire-marsh", "zones": ["Greenhouse"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Overflow"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Greenhouse"
+          ]
+        }
       ],
-      "sources": ["Grassy Areas"],
+      "sources": [
+        "Grassy Areas"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/sparkleaf",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/sparkleaf"
+      ]
     },
     {
       "id": "storage-drive",
       "name": "Storage Drive",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["Sekiguchi"],
+      "factions": [
+        "Sekiguchi"
+      ],
       "price": 50,
       "description": "Hardened solid-state data cartridge retaining unencrypted colony-era telemetry.",
       "locations": [
-        { "map": "perimeter", "zones": ["South Relay"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "South Relay"
+          ]
+        }
       ],
-      "sources": ["Core Storage"],
+      "sources": [
+        "Core Storage"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/storage-drive",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/storage-drive"
+      ]
     },
     {
       "id": "surveillance-lens",
       "name": "Surveillance Lens",
       "aliases": [],
       "rarity": "Enhanced",
-      "factions": ["MIDA"],
+      "factions": [
+        "MIDA"
+      ],
       "price": 50,
       "description": "Restricted multi-spectral optic built for long-range military reconnaissance.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Quarantine"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Quarantine"
+          ]
+        }
       ],
-      "sources": ["Bioprinter"],
+      "sources": [
+        "Bioprinter"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/surveillance-lens",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/surveillance-lens"
+      ]
     },
     {
       "id": "amygdala-drive",
       "name": "Amygdala Drive",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["Sekiguchi"],
+      "factions": [
+        "Sekiguchi"
+      ],
       "price": 300,
       "description": "Neuromorphic memory array capable of emulating biological threat-response indexing.",
       "locations": [
-        { "map": "perimeter", "zones": ["South Relay"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "South Relay"
+          ]
+        }
       ],
-      "sources": ["Core Storage", "Locked Room (Deluxe)"],
+      "sources": [
+        "Core Storage",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/amygdala-drive",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/amygdala-drive"
+      ]
     },
     {
       "id": "anomalous-wire",
       "name": "Anomalous Wire",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["Traxus"],
+      "factions": [
+        "Traxus"
+      ],
       "price": 300,
       "description": "Tau Ceti-irradiated conduit exhibiting near-zero latency signal propagation.",
       "locations": [
-        { "map": "perimeter", "zones": ["Station"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Station"
+          ]
+        }
       ],
-      "sources": ["Munitions Crate", "Locked Room (Deluxe)"],
+      "sources": [
+        "Munitions Crate",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/anomalous-wire",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/anomalous-wire"
+      ]
     },
     {
       "id": "biomata-node",
       "name": "Biomata Node",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["Arachne"],
+      "factions": [
+        "Arachne"
+      ],
       "price": 300,
       "description": "Cybernetic control core extracted from an autonomous biomata assembly.",
       "locations": [
-        { "map": "outpost", "zones": ["Pinwheel Base", "Processing", "Orientation"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Bio-Research"
+          ]
+        }
       ],
-      "sources": ["Tool Cart", "Locked Room (Deluxe)"],
+      "sources": [
+        "Tool Cart",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/biomata-node",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/biomata-node"
+      ]
     },
     {
       "id": "biomata-resin",
       "name": "Biomata Resin",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["Arachne"],
+      "factions": [
+        "Arachne"
+      ],
       "price": 300,
       "description": "Bio-compatible structural adhesive engineered to graft living tissue onto synthetic frames.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Bio-Research"] }
+        {
+          "map": "outpost",
+          "zones": [
+            "Orientation",
+            "Pinwheel Base",
+            "Processing"
+          ]
+        }
       ],
-      "sources": ["Tool Cart", "Locked Room (Deluxe)"],
+      "sources": [
+        "Tool Cart",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/biomata-resin",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/biomata-resin"
+      ]
     },
     {
       "id": "cetinite-rods",
       "name": "Cetinite Rods",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["Traxus"],
+      "factions": [
+        "Traxus"
+      ],
       "price": 50,
       "description": "Refined bar stock smelted from anomalous mineral veins harvested before the colony's collapse.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Maintenance"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Maintenance"
+          ]
+        }
       ],
-      "sources": ["Arms Locker", "Locked Room (Deluxe)"],
+      "sources": [
+        "Arms Locker",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/cetinite-rods",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/cetinite-rods"
+      ]
     },
     {
       "id": "dynamic-lens",
       "name": "Dynamic Lens",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["MIDA"],
+      "factions": [
+        "NuCaloric",
+        "Traxus"
+      ],
       "price": 300,
       "description": "Variable-aperture targeting optic capable of real-time focal recalibration under combat recoil.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Quarantine", "Bio-Research"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Quarantine",
+            "Bio-Research"
+          ]
+        }
       ],
-      "sources": ["Bioprinter", "Locked Room (Deluxe)"],
+      "sources": [
+        "Bioprinter",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg", "https://www.shacknews.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/dynamic-lens",
+        "https://marathonmeta.gg/salvage"
+      ]
     },
     {
       "id": "nanozymes",
       "name": "Nanozymes",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["NuCaloric"],
+      "factions": [
+        "NuCaloric",
+        "Traxus"
+      ],
       "price": 50,
       "description": "Synthetic catalytic nanoparticles designed to mimic biological enzyme kinetics in harsh environments.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Bio-Research"] },
-        { "map": "outpost", "zones": ["Pinwheel Base"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Bio-Research",
+            "Maintenance"
+          ]
+        }
       ],
-      "sources": ["Medical Cabinet", "Locked Room (Deluxe)"],
+      "sources": [
+        "Medical Cabinet",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/nanozymes",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/nanozymes"
+      ]
     },
     {
       "id": "neurochem-pack",
       "name": "Neurochem Pack",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["NuCaloric"],
+      "factions": [
+        "NuCaloric"
+      ],
       "price": 50,
       "description": "Pressurized ampoule of synaptic modulators used to tune cyber-organic interfaces.",
       "locations": [
-        { "map": "outpost", "zones": ["Pinwheel Base"] }
+        {
+          "map": "outpost",
+          "zones": [
+            "Pinwheel Base"
+          ]
+        }
       ],
-      "sources": ["Medical Cabinet", "Locked Room (Deluxe)"],
+      "sources": [
+        "Medical Cabinet",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/neurochem-pack",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/neurochem-pack"
+      ]
     },
     {
       "id": "paradox-circuit",
       "name": "Paradox Circuit",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["Sekiguchi"],
+      "factions": [
+        "Sekiguchi"
+      ],
       "price": 300,
       "description": "Recursive logic substrate capable of fabricating higher-density iterations of its own topology.",
       "locations": [
-        { "map": "perimeter", "zones": ["North Relay"] },
-        { "map": "outpost", "zones": ["Pinwheel Base", "Flight Control", "Dormitories"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "North Relay"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Pinwheel Base",
+            "Flight Control",
+            "Dormitories"
+          ]
+        }
       ],
-      "sources": ["Core Storage", "Locked Room (Deluxe)"],
+      "sources": [
+        "Core Storage",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/paradox-circuit",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/paradox-circuit"
+      ]
     },
     {
       "id": "polymer-wire",
       "name": "Polymer Wire",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["Traxus"],
+      "factions": [
+        "NuCaloric",
+        "Traxus"
+      ],
       "price": 50,
       "description": "Insulated synthetic-braid cabling rated for high-voltage routing inside Runner shell harnesses.",
       "locations": [
-        { "map": "perimeter", "zones": ["Hauler", "South Relay"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Hauler",
+            "South Relay"
+          ]
+        }
       ],
-      "sources": ["Munitions Crate", "Locked Room (Deluxe)"],
+      "sources": [
+        "Munitions Crate",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg", "https://www.shacknews.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/polymer-wire",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/polymer-wire"
+      ]
     },
     {
       "id": "steel-rods",
       "name": "Steel Rods",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["Traxus"],
+      "factions": [
+        "CyberAcme",
+        "NuCaloric",
+        "Traxus"
+      ],
       "price": 50,
       "description": "Hardened carbon-steel bar stock machined for heavy weapon receivers and load-bearing struts.",
       "locations": [
-        { "map": "perimeter", "zones": ["Station", "Hauler"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Station",
+            "Hauler"
+          ]
+        }
       ],
-      "sources": ["Arms Locker", "Locked Room (Deluxe)"],
+      "sources": [
+        "Arms Locker",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg", "https://www.shacknews.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/steel-rods",
+        "https://marathonmeta.gg/salvage"
+      ]
     },
     {
       "id": "sterilized-biostripping",
       "name": "Sterilized Biostripping",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["NuCaloric"],
-      "price": 30,
+      "factions": [
+        "CyberAcme",
+        "NuCaloric",
+        "Traxus"
+      ],
+      "price": 300,
       "description": "Reclaimed organic elastomer decontaminated with industrial bioagents for safe clinical handling.",
       "locations": [
-        { "map": "perimeter", "zones": ["Hauler"] },
-        { "map": "dire-marsh", "zones": ["Algae Ponds"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Hauler"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Algae Ponds"
+          ]
+        }
       ],
-      "sources": ["Arms Locker", "Locked Room (Deluxe)"],
+      "sources": [
+        "Arms Locker",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/sterilized-biostripping",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/sterilized-biostripping"
+      ]
     },
     {
       "id": "tachyon-filament",
       "name": "Tachyon Filament",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["Traxus"],
+      "factions": [
+        "Traxus"
+      ],
       "price": 300,
       "description": "Self-organizing fabrication strand that aligns into programmed geometries without external tooling.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["AI Uplink"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "AI Uplink"
+          ]
+        }
       ],
-      "sources": ["Bioprinter", "Locked Room (Deluxe)"],
+      "sources": [
+        "Bioprinter",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/tachyon-filament",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/tachyon-filament"
+      ]
     },
     {
       "id": "tarax-seed",
       "name": "Tarax Seed",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["NuCaloric"],
-      "price": 30,
+      "factions": [
+        "NuCaloric"
+      ],
+      "price": 300,
       "description": "Mildly toxic botanical pod harvested for concentrated pharmaceutical alkaloid extraction.",
       "locations": [
-        { "map": "perimeter", "zones": ["Overflow"] },
-        { "map": "dire-marsh", "zones": ["Greenhouse"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Overflow"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Greenhouse"
+          ]
+        }
       ],
-      "sources": ["Medical Cabinet", "Grassy Areas", "Locked Room (Deluxe)"],
+      "sources": [
+        "Medical Cabinet",
+        "Grassy Areas",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/tarax-seed",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/tarax-seed"
+      ]
     },
     {
       "id": "thoughtwave-lens",
       "name": "Thoughtwave Lens",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["MIDA"],
+      "factions": [
+        "MIDA"
+      ],
       "price": 70,
       "description": "Covert neural-imaging optic engineered to capture surface cognitive telemetry at range.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Quarantine"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Quarantine"
+          ]
+        }
       ],
-      "sources": ["Bioprinter", "Locked Room (Deluxe)"],
+      "sources": [
+        "Bioprinter",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/thoughtwave-lens",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/thoughtwave-lens"
+      ]
     },
     {
       "id": "uesc-obedience-matrix",
       "name": "UESC Obedience Matrix",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["CyberAcme", "Traxus"],
+      "factions": [
+        "CyberAcme"
+      ],
       "price": 300,
       "description": "Encrypted command-enforcement module recovered from UESC tactical units and orbital drop pods.",
       "locations": [],
-      "sources": ["UESC Supply Drop", "UESC Units", "Priority Hostiles"],
+      "sources": [
+        "UESC Supply Drop",
+        "UESC Units",
+        "Priority Hostiles"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://marathon.fandom.com", "https://runner-terminal.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/uesc-obedience-matrix",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/uesc-obedience-matrix"
+      ]
     },
     {
       "id": "volatile-compounds",
       "name": "Volatile Compounds",
       "aliases": [],
       "rarity": "Deluxe",
-      "factions": ["MIDA"],
+      "factions": [
+        "MIDA"
+      ],
       "price": 70,
       "description": "Shock-sensitive chemical charges packed in a stabilized field transport canister.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Complex"] },
-        { "map": "outpost", "zones": ["Airfield", "Pinwheel Base"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Complex"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Airfield",
+            "Pinwheel Base"
+          ]
+        }
       ],
-      "sources": ["Munitions Crate", "Locked Room (Deluxe)"],
+      "sources": [
+        "Munitions Crate",
+        "Locked Room (Deluxe)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/volatile-compounds",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/volatile-compounds"
+      ]
     },
     {
       "id": "ballistic-turbine",
       "name": "Ballistic Turbine",
       "aliases": [],
       "rarity": "Superior",
-      "factions": ["Traxus", "MIDA"],
+      "factions": [
+        "Traxus",
+        "MIDA"
+      ],
       "price": 1000,
       "description": "High-RPM positive-displacement rotor assembly built for extreme-pressure propulsion.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["Complex", "Maintenance"] },
-        { "map": "outpost", "zones": ["Airfield"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Complex",
+            "Maintenance"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Airfield"
+          ]
+        }
       ],
-      "sources": ["Lockdown Zone", "Locked Room (Superior)"],
+      "sources": [
+        "Lockdown Zone",
+        "Locked Room (Superior)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/ballistic-turbine",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/ballistic-turbine"
+      ]
     },
     {
       "id": "biofilament",
       "name": "Biofilament",
       "aliases": [],
       "rarity": "Superior",
-      "factions": ["NuCaloric"],
+      "factions": [
+        "NuCaloric"
+      ],
       "price": 1000,
       "description": "Cultured organic-polymer strand used to weave high-tensile cybernetic musculature.",
-      "locations": [
-        { "map": "perimeter", "zones": [] },
-        { "map": "dire-marsh", "zones": [] }
+      "locations": [],
+      "sources": [
+        "UESC Incursion"
       ],
-      "sources": ["UESC Incursion", "Locked Room (Superior)"],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg", "https://www.keengamer.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/biofilament",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/biofilament"
+      ]
     },
     {
       "id": "biolens-seed",
       "name": "Biolens Seed",
       "aliases": [],
       "rarity": "Superior",
-      "factions": ["NuCaloric", "MIDA"],
+      "factions": [
+        "NuCaloric",
+        "MIDA"
+      ],
       "price": 1000,
       "description": "Living refractive culture grown as the optical core for biological laser emitters.",
       "locations": [
-        { "map": "perimeter", "zones": ["Overflow"] },
-        { "map": "dire-marsh", "zones": ["Quarantine", "Greenhouse"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Overflow"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Quarantine",
+            "Greenhouse"
+          ]
+        }
       ],
-      "sources": ["Lockdown Zone", "Locked Room (Superior)"],
+      "sources": [
+        "Lockdown Zone",
+        "Locked Room (Superior)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/biolens-seed",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/biolens-seed"
+      ]
     },
     {
       "id": "coherence-drive",
       "name": "Coherence Drive",
       "aliases": [],
       "rarity": "Superior",
-      "factions": ["NuCaloric", "Sekiguchi"],
+      "factions": [
+        "NuCaloric"
+      ],
       "price": 1000,
       "description": "Phase-locked quantum storage unit preserving delicate biological state snapshots without drift.",
-      "locations": [
-        { "map": "outpost", "zones": [] },
-        { "map": "cryo-archive", "zones": [] }
+      "locations": [],
+      "sources": [
+        "UESC Incursion",
+        "Locked Room (Superior)"
       ],
-      "sources": ["UESC Incursion", "Locked Room (Superior)"],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg", "https://www.keengamer.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/coherence-drive",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/coherence-drive"
+      ]
     },
     {
       "id": "enzyme-replicator",
       "name": "Enzyme Replicator",
       "aliases": [],
       "rarity": "Superior",
-      "factions": ["NuCaloric", "Arachne"],
+      "factions": [
+        "NuCaloric",
+        "Arachne"
+      ],
       "price": 1000,
       "description": "Closed-loop biochemical synthesizer engineered to sustain cellular viability indefinitely.",
       "locations": [
-        { "map": "outpost", "zones": ["Orientation", "Pinwheel Base", "Processing"] }
+        {
+          "map": "outpost",
+          "zones": [
+            "Orientation",
+            "Pinwheel Base",
+            "Processing"
+          ]
+        }
       ],
-      "sources": ["Lockdown Zone", "Locked Room (Superior)"],
+      "sources": [
+        "Lockdown Zone",
+        "Locked Room (Superior)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/enzyme-replicator",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/enzyme-replicator"
+      ]
     },
     {
       "id": "liquid-explosive",
       "name": "Liquid Explosive",
       "aliases": [],
       "rarity": "Superior",
-      "factions": ["Traxus", "MIDA"],
+      "factions": [
+        "Traxus"
+      ],
       "price": 1000,
       "description": "Cryo-stabilized hypergolic payload compound salvaged from UESC incursion ordnance.",
-      "locations": [
-        { "map": "perimeter", "zones": [] },
-        { "map": "dire-marsh", "zones": [] }
+      "locations": [],
+      "sources": [
+        "UESC Incursion",
+        "UESC Intercept",
+        "Locked Room (Superior)"
       ],
-      "sources": ["UESC Incursion", "Locked Room (Superior)"],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg", "https://www.shacknews.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/liquid-explosive",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/liquid-explosive"
+      ]
     },
     {
       "id": "neural-insulation",
       "name": "Neural Insulation",
       "aliases": [],
       "rarity": "Superior",
-      "factions": ["NuCaloric", "Sekiguchi"],
+      "factions": [
+        "NuCaloric",
+        "Sekiguchi"
+      ],
       "price": 1000,
       "description": "Dielectric bio-sheathing engineered to prevent signal crosstalk during consciousness transfer.",
       "locations": [
-        { "map": "perimeter", "zones": ["North Relay", "Hauler"] },
-        { "map": "dire-marsh", "zones": ["Algae Ponds"] },
-        { "map": "outpost", "zones": ["Flight Control", "Dormitories"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "North Relay",
+            "Hauler"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Algae Ponds"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Flight Control",
+            "Dormitories"
+          ]
+        }
       ],
-      "sources": ["Lockdown Zone", "Locked Room (Superior)"],
+      "sources": [
+        "Lockdown Zone",
+        "Locked Room (Superior)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/neural-insulation",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/neural-insulation"
+      ]
     },
     {
       "id": "papaver-bloom",
       "name": "Papaver Bloom",
       "aliases": [],
       "rarity": "Superior",
-      "factions": ["Traxus", "NuCaloric"],
+      "factions": [
+        "Traxus",
+        "NuCaloric"
+      ],
       "price": 1000,
       "description": "Rare mutated Tau Ceti blossom yielding potent analgesic and neuro-stabilizing alkaloids.",
-      "locations": [
-        { "map": "dire-marsh", "zones": ["Greenhouse", "Algae Ponds", "Bio-Research"] }
+      "locations": [],
+      "sources": [
+        "UESC Incursion",
+        "Locked Room (Superior)"
       ],
-      "sources": ["Grassy Areas", "Locked Room (Superior)"],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://marathon-guide.com", "https://www.shacknews.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/papaver-bloom",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/papaver-bloom"
+      ]
     },
     {
       "id": "predictive-framework",
       "name": "Predictive Framework",
       "aliases": [],
       "rarity": "Superior",
-      "factions": ["Traxus", "Sekiguchi"],
+      "factions": [
+        "Traxus",
+        "Sekiguchi"
+      ],
       "price": 1000,
       "description": "Pre-emptive signal harness capable of anticipating actuator inputs prior to command execution.",
       "locations": [
-        { "map": "perimeter", "zones": ["Station", "South Relay"] }
+        {
+          "map": "perimeter",
+          "zones": [
+            "Station",
+            "South Relay"
+          ]
+        }
       ],
-      "sources": ["Lockdown Zone", "Locked Room (Superior)"],
+      "sources": [
+        "Lockdown Zone",
+        "Locked Room (Superior)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/predictive-framework",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/predictive-framework"
+      ]
     },
     {
       "id": "reflex-coil",
       "name": "Reflex Coil",
       "aliases": [],
       "rarity": "Superior",
-      "factions": ["Traxus", "Arachne"],
+      "factions": [
+        "Traxus",
+        "Arachne"
+      ],
       "price": 1000,
       "description": "Myelin-sheathed conductive spool designed for sub-millisecond synthetic nerve actuation.",
       "locations": [
-        { "map": "dire-marsh", "zones": ["AI Uplink", "Bio-Research"] }
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "AI Uplink",
+            "Bio-Research"
+          ]
+        }
       ],
-      "sources": ["Lockdown Zone", "Locked Room (Superior)"],
+      "sources": [
+        "Lockdown Zone",
+        "Locked Room (Superior)"
+      ],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/reflex-coil",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/reflex-coil"
+      ]
     },
     {
       "id": "shell-id",
       "name": "Shell ID",
       "aliases": [],
       "rarity": "Superior",
-      "factions": ["CyberAcme"],
+      "factions": [
+        "CyberAcme"
+      ],
       "price": 1000,
       "description": "Cryptographic identity core authenticating Runner bioshell chassis and orbital uplink credentials.",
-      "locations": [
-        { "map": "perimeter", "zones": [] }
+      "locations": [],
+      "sources": [
+        "UESC Supply Drop",
+        "Priority Hostiles"
       ],
-      "sources": ["UESC Supply Drop", "Locked Room (Superior)"],
       "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://marathon-guide.com", "https://marathon.fandom.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/shell-id",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/shell-id"
+      ]
     },
     {
       "id": "alien-alloy",
       "name": "Alien Alloy",
       "aliases": [],
       "rarity": "Prestige",
-      "factions": ["Traxus", "MIDA", "Sekiguchi"],
+      "factions": [
+        "Traxus",
+        "MIDA",
+        "Sekiguchi"
+      ],
       "price": 2500,
       "description": "Extraterrestrial metallic-biological composite recovered from deep Cryo Archive vaults.",
       "locations": [
-        { "map": "cryo-archive", "zones": [] }
+        {
+          "map": "cryo-archive",
+          "zones": []
+        }
       ],
-      "sources": ["Locked Room (Prestige)"],
+      "sources": [
+        "Locked Room (Prestige)"
+      ],
       "expedition": false,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/alien-alloy",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/alien-alloy"
+      ]
     },
     {
       "id": "biogenic-alloy",
       "name": "Biogenic Alloy",
       "aliases": [],
       "rarity": "Prestige",
-      "factions": ["Traxus"],
+      "factions": [
+        "Traxus"
+      ],
       "price": 2500,
       "description": "Self-healing organometallic lattice synthesized inside Cryo Archive lockdown chambers.",
-      "locations": [
-        { "map": "cryo-archive", "zones": [] }
+      "locations": [],
+      "sources": [
+        "UESC Incursion",
+        "UESC Intercept",
+        "Locked Room (Prestige)"
       ],
-      "sources": ["UESC Incursion", "Lockdown Zone", "Locked Room (Prestige)"],
-      "expedition": false,
+      "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg", "https://www.keengamer.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/biogenic-alloy",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/biogenic-alloy"
+      ]
     },
     {
       "id": "hazard-capsule",
       "name": "Hazard Capsule",
       "aliases": [],
       "rarity": "Prestige",
-      "factions": ["NuCaloric", "MIDA", "Arachne"],
+      "factions": [
+        "NuCaloric",
+        "MIDA",
+        "Arachne"
+      ],
       "price": 2500,
       "description": "Hermetically sealed containment cylinder housing an intensely volatile anomalous reagent.",
       "locations": [
-        { "map": "cryo-archive", "zones": [] }
+        {
+          "map": "cryo-archive",
+          "zones": []
+        }
       ],
-      "sources": ["Locked Room (Prestige)"],
+      "sources": [
+        "Locked Room (Prestige)"
+      ],
       "expedition": false,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/hazard-capsule",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/hazard-capsule"
+      ]
     },
     {
       "id": "synapse-cube",
       "name": "Synapse Cube",
       "aliases": [],
       "rarity": "Prestige",
-      "factions": ["Arachne", "Sekiguchi"],
+      "factions": [
+        "Arachne",
+        "Sekiguchi"
+      ],
       "price": 2500,
       "description": "High-density neural bridge required to synchronize electrical bus signals inside a cyborg shell.",
       "locations": [
-        { "map": "cryo-archive", "zones": [] }
+        {
+          "map": "cryo-archive",
+          "zones": []
+        }
       ],
-      "sources": ["Locked Room (Prestige)"],
+      "sources": [
+        "Locked Room (Prestige)"
+      ],
       "expedition": false,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/synapse-cube",
+        "https://marathonmeta.gg/salvage",
+        "https://metaforge.app/marathon/database/item/synapse-cube"
+      ]
     },
     {
       "id": "compiler-ganglion",
       "name": "Compiler Ganglion",
       "aliases": [],
       "rarity": "Contraband",
-      "factions": ["CyberAcme"],
-      "price": 8000,
-      "description": "Black-market neural cluster ripped from a Compiler Boss, pulsing with restricted orbital code.",
-      "locations": [
-        { "map": "cryo-archive", "zones": [] }
+      "factions": [
+        "CyberAcme"
       ],
-      "sources": ["Compiler Boss"],
-      "expedition": false,
+      "price": 8000,
+      "description": "Contraband-tier neural cluster recovered from roaming Compiler encounters introduced in Update 1.3.0, pulsing with restricted orbital code.",
+      "locations": [],
+      "sources": [
+        "Compiler"
+      ],
+      "expedition": true,
       "status": "active",
-      "verified_by": ["https://marathonmeta.gg", "https://tauceti.gg", "https://marathon.fandom.com"]
+      "verified_by": [
+        "https://tauceti.gg/db/salvage/compiler-ganglion",
+        "https://marathonmeta.gg/salvage",
+        "https://tauceti.gg/symbiosis"
+      ]
     }
   ]
 }
