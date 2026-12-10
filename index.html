@@ -6,6 +6,13 @@
     <title>Marathon Salvage Tracker</title>
     <meta name="description" content="Track your salvage and find the best farming zones in Marathon.">
     <link rel="icon" type="image/svg+xml" href="Marathon_Bungie_Icon.svg">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#050505">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Salvage">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="smoothCursor.css">
     <link rel="stylesheet" href="features.css">
@@ -100,6 +107,10 @@
         <label class="switch-row"><input type="checkbox" id="optSquad"><span>SQUAD SHARE</span></label>
         <label class="switch-row"><input type="checkbox" id="optIntro"><span>PLAY BOOT INTRO</span></label>
         <div class="modal-actions"><button type="button" class="tool-btn" id="replayBootBtn">REPLAY BOOT</button></div>
+        <div class="install-block" id="installBlock" hidden>
+            <div class="modal-actions"><button type="button" class="tool-btn" id="installBtn" hidden>INSTALL APP</button></div>
+            <p class="install-hint" id="installHint" hidden>Safari: Share &rarr; Add to Dock / Add to Home Screen</p>
+        </div>
         <div class="share-block" id="shareBlock" hidden>
             <div class="modal-actions">
                 <button type="button" class="tool-btn" id="copyLinkBtn">COPY SHARE LINK</button>

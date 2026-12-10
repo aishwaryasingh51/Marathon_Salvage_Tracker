@@ -620,3 +620,37 @@ function initCustomScrollbar() {
     updateThumb();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCustomScrollbar); else initCustomScrollbar();
+
+/* ---------- PWA: service worker + install UX ---------- */
+(function initPWA() {
+    if ('serviceWorker' in navigator && !/[?&]nosw(&|=|$)/.test(location.search)) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('SW registration failed:', e));
+        });
+    }
+    const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    if (standalone) return; // already installed: leave the install block hidden
+    const run = () => {
+        const block = document.getElementById('installBlock');
+        const btn = document.getElementById('installBtn');
+        const hint = document.getElementById('installHint');
+        if (!block || !btn || !hint) return;
+        let deferred = null;
+        const isSafari = /^((?!chrome|chromium|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+        if (isSafari) { block.hidden = false; hint.hidden = false; }
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferred = e;
+            block.hidden = false; btn.hidden = false; hint.hidden = true;
+        });
+        btn.addEventListener('click', async () => {
+            if (!deferred) return;
+            const ev = deferred; deferred = null;
+            btn.hidden = true;
+            try { await ev.prompt(); await ev.userChoice; } catch (err) { /* ignore */ }
+            block.hidden = true;
+        });
+        window.addEventListener('appinstalled', () => { block.hidden = true; });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
