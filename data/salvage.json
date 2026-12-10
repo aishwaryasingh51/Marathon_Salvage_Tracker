@@ -1,0 +1,1165 @@
+{
+  "schema": 2,
+  "game_version": "legacy",
+  "update_name": "",
+  "updated": "2026-12-10",
+  "maps": [
+    {
+      "id": "perimeter",
+      "zones": [
+        "Station",
+        "South Relay",
+        "Overflow",
+        "North Relay",
+        "Hauler"
+      ],
+      "name": "Perimeter",
+      "accent": "#b6ff3b"
+    },
+    {
+      "id": "dire-marsh",
+      "zones": [
+        "Complex",
+        "Maintenance",
+        "Quarantine",
+        "Greenhouse",
+        "Bio-Research",
+        "Algae Ponds",
+        "AI Uplink"
+      ],
+      "name": "Dire Marsh",
+      "accent": "#3fb950"
+    },
+    {
+      "id": "outpost",
+      "zones": [
+        "Airfield",
+        "Pinwheel Base",
+        "Processing",
+        "Orientation",
+        "Flight Control",
+        "Dormitories"
+      ],
+      "name": "Outpost",
+      "accent": "#58a6ff"
+    },
+    {
+      "id": "cryo-archive",
+      "zones": [],
+      "name": "Cryo Archive",
+      "accent": "#bc8cff"
+    }
+  ],
+  "sources": [
+    "Arms Locker",
+    "Bioprinter",
+    "Core Storage",
+    "Grassy Areas",
+    "Lockdown Zone",
+    "Locked Room (Deluxe)",
+    "Locked Room (Prestige)",
+    "Locked Room (Superior)",
+    "Medical Cabinet",
+    "Munitions Crate",
+    "Tool Cart"
+  ],
+  "items": [
+    {
+      "id": "alien-alloy",
+      "name": "Alien Alloy",
+      "aliases": [],
+      "rarity": "Prestige",
+      "factions": [
+        "Traxus",
+        "Mida",
+        "Sekiguchi"
+      ],
+      "price": 2500,
+      "description": "An unusual material with metallic and biological properties.",
+      "locations": [
+        {
+          "map": "cryo-archive",
+          "zones": []
+        }
+      ],
+      "sources": [
+        "Locked Room (Prestige)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "altered-wire",
+      "name": "Altered Wire",
+      "aliases": [],
+      "rarity": "Enhanced",
+      "factions": [
+        "Traxus"
+      ],
+      "price": 50,
+      "description": "Wiring influenced by unknown energies, causing bursts of superconductive capacity.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "Station"
+          ]
+        }
+      ],
+      "sources": [
+        "Munitions Crate",
+        "Locked Room (Deluxe)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "amygdala-drive",
+      "name": "Amygdala Drive",
+      "aliases": [],
+      "rarity": "Deluxe",
+      "factions": [
+        "Sekiguchi"
+      ],
+      "price": 300,
+      "description": "Advanced storage drive able to mimic biological memory response.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "South Relay"
+          ]
+        }
+      ],
+      "sources": [
+        "Core Storage",
+        "Locked Room (Deluxe)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "anomalous-wire",
+      "name": "Anomalous Wire",
+      "aliases": [],
+      "rarity": "Deluxe",
+      "factions": [
+        "Traxus"
+      ],
+      "price": 300,
+      "description": "Wire exposed to Tau Ceti IV's anomalous energies, resulting in instantaneous data transfer.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "Station"
+          ]
+        }
+      ],
+      "sources": [
+        "Munitions Crate",
+        "Locked Room (Deluxe)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "ballistic-turbine",
+      "name": "Ballistic Turbine",
+      "aliases": [],
+      "rarity": "Superior",
+      "factions": [
+        "Traxus",
+        "Mida"
+      ],
+      "price": 1000,
+      "description": "A positive displacement turbine alternative.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Complex",
+            "Maintenance"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Airfield"
+          ]
+        }
+      ],
+      "sources": [
+        "Lockdown Zone",
+        "Locked Room (Superior)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "biolens-seed",
+      "name": "Biolens Seed",
+      "aliases": [],
+      "rarity": "Superior",
+      "factions": [
+        "Nucaloric",
+        "Mida"
+      ],
+      "price": 1000,
+      "description": "Organic focusing medium used in the construction of biological lasers.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "Overflow"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Quarantine",
+            "Greenhouse"
+          ]
+        }
+      ],
+      "sources": [
+        "Lockdown Zone",
+        "Locked Room (Superior)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "biomata-node",
+      "name": "Biomata Node",
+      "aliases": [],
+      "rarity": "Deluxe",
+      "factions": [
+        "Arachne"
+      ],
+      "price": 300,
+      "description": "A cybernetic node from a biomata, containing unknown potential.",
+      "locations": [
+        {
+          "map": "outpost",
+          "zones": [
+            "Pinwheel Base",
+            "Processing",
+            "Orientation"
+          ]
+        }
+      ],
+      "sources": [
+        "Tool Cart",
+        "Locked Room (Deluxe)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "biomata-resin",
+      "name": "Biomata Resin",
+      "aliases": [],
+      "rarity": "Deluxe",
+      "factions": [
+        "Arachne"
+      ],
+      "price": 300,
+      "description": "A powerful adhesive suitable for affixing living flesh to synthetic bone.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Bio-Research"
+          ]
+        }
+      ],
+      "sources": [
+        "Tool Cart",
+        "Locked Room (Deluxe)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "cetinite-rods",
+      "name": "Cetinite Rods",
+      "aliases": [],
+      "rarity": "Deluxe",
+      "factions": [
+        "Traxus"
+      ],
+      "price": 50,
+      "description": "Rods smelted from strange alloy the colonists harvested from Tau Ceti IV prior to their disappearance.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Maintenance"
+          ]
+        }
+      ],
+      "sources": [
+        "Arms Locker",
+        "Locked Room (Deluxe)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "deimosite-rods",
+      "name": "Deimosite Rods",
+      "aliases": [],
+      "rarity": "Enhanced",
+      "factions": [
+        "Traxus"
+      ],
+      "price": 50,
+      "description": "Stout rods made from material mined from Deimos itself.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Maintenance"
+          ]
+        }
+      ],
+      "sources": [
+        "Arms Locker"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "dermachem-pack",
+      "name": "Dermachem Pack",
+      "aliases": [],
+      "rarity": "Enhanced",
+      "factions": [
+        "Nucaloric"
+      ],
+      "price": 50,
+      "description": "Synthetic chemical substrate able to add a fleshlike conductive layer to inorganic materials.",
+      "locations": [
+        {
+          "map": "outpost",
+          "zones": [
+            "Pinwheel Base"
+          ]
+        }
+      ],
+      "sources": [
+        "Medical Cabinet"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "drone-node",
+      "name": "Drone Node",
+      "aliases": [],
+      "rarity": "Enhanced",
+      "factions": [
+        "Arachne"
+      ],
+      "price": 50,
+      "description": "A digital node from a drone capable of independent thought.",
+      "locations": [
+        {
+          "map": "outpost",
+          "zones": [
+            "Orientation",
+            "Pinwheel Base",
+            "Processing"
+          ]
+        }
+      ],
+      "sources": [
+        "Tool Cart"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "drone-resin",
+      "name": "Drone Resin",
+      "aliases": [],
+      "rarity": "Enhanced",
+      "factions": [
+        "Arachne"
+      ],
+      "price": 50,
+      "description": "A synthetic adhesive used in drone assembly.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Bio-Research"
+          ]
+        }
+      ],
+      "sources": [
+        "Tool Cart"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "dynamic-compounds",
+      "name": "Dynamic Compounds",
+      "aliases": [],
+      "rarity": "Enhanced",
+      "factions": [
+        "Mida"
+      ],
+      "price": 50,
+      "description": "Lightweight, reliable, and easily recycled.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Complex"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Airfield",
+            "Pinwheel Base"
+          ]
+        }
+      ],
+      "sources": [
+        "Munitions Crate"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "enzyme-replicator",
+      "name": "Enzyme Replicator",
+      "aliases": [],
+      "rarity": "Superior",
+      "factions": [
+        "Nucaloric",
+        "Arachne"
+      ],
+      "price": 1000,
+      "description": "Complex biological exosystem capable of prolonging life.",
+      "locations": [
+        {
+          "map": "outpost",
+          "zones": [
+            "Orientation",
+            "Pinwheel Base",
+            "Processing"
+          ]
+        }
+      ],
+      "sources": [
+        "Lockdown Zone",
+        "Locked Room (Superior)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "fractal-circuit",
+      "name": "Fractal Circuit",
+      "aliases": [],
+      "rarity": "Enhanced",
+      "factions": [
+        "Sekiguchi"
+      ],
+      "price": 50,
+      "description": "Digital processor able to exponentially increase speed and storage.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "North Relay"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Flight Control",
+            "Dormitories",
+            "Pinwheel Base"
+          ]
+        }
+      ],
+      "sources": [
+        "Core Storage"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "hazard-capsule",
+      "name": "Hazard Capsule",
+      "aliases": [],
+      "rarity": "Prestige",
+      "factions": [
+        "Nucaloric",
+        "Mida",
+        "Arachne"
+      ],
+      "price": 2500,
+      "description": "A hermetically sealed container filled with an extremely volatile substance.",
+      "locations": [
+        {
+          "map": "cryo-archive",
+          "zones": []
+        }
+      ],
+      "sources": [
+        "Locked Room (Prestige)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "neural-insulation",
+      "name": "Neural Insulation",
+      "aliases": [],
+      "rarity": "Superior",
+      "factions": [
+        "Nucaloric",
+        "Sekiguchi"
+      ],
+      "price": 1000,
+      "description": "Specialized material for insulation neural processes during transfer.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "North Relay",
+            "Hauler"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Algae Ponds"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Flight Control",
+            "Dormitories"
+          ]
+        }
+      ],
+      "sources": [
+        "Lockdown Zone",
+        "Locked Room (Superior)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "neurochem-pack",
+      "name": "Neurochem Pack",
+      "aliases": [],
+      "rarity": "Deluxe",
+      "factions": [
+        "Nucaloric"
+      ],
+      "price": 50,
+      "description": "Packet of neurological chemicals used to enhance biomata and other cyber-organic accessories.",
+      "locations": [
+        {
+          "map": "outpost",
+          "zones": [
+            "Pinwheel Base"
+          ]
+        }
+      ],
+      "sources": [
+        "Medical Cabinet",
+        "Locked Room (Deluxe)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "paradox-circuit",
+      "name": "Paradox Circuit",
+      "aliases": [],
+      "rarity": "Deluxe",
+      "factions": [
+        "Sekiguchi"
+      ],
+      "price": 300,
+      "description": "A processor capable of creating a more powerful version of itself, known as a Paradox Circuit.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "North Relay"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Pinwheel Base",
+            "Flight Control",
+            "Dormitories"
+          ]
+        }
+      ],
+      "sources": [
+        "Core Storage",
+        "Locked Room (Deluxe)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "plasma-filament",
+      "name": "Plasma Filament",
+      "aliases": [],
+      "rarity": "Enhanced",
+      "factions": [
+        "Traxus"
+      ],
+      "price": 50,
+      "description": "Ubiquitous whenever fabrication needs to be fast, cheap, and reliable.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "AI Uplink"
+          ]
+        }
+      ],
+      "sources": [
+        "Bioprinter"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "predictive-framework",
+      "name": "Predictive Framework",
+      "aliases": [],
+      "rarity": "Superior",
+      "factions": [
+        "Traxus",
+        "Sekiguchi"
+      ],
+      "price": 1000,
+      "description": "Wiring capable of anticipating inputs before they happen.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "Station",
+            "South Relay"
+          ]
+        }
+      ],
+      "sources": [
+        "Lockdown Zone",
+        "Locked Room (Superior)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "reclaimed-biostripping",
+      "name": "Reclaimed Biostripping",
+      "aliases": [],
+      "rarity": "Enhanced",
+      "factions": [
+        "Nucaloric"
+      ],
+      "price": 50,
+      "description": "Useful rubberlike material sourced from reclaimed biological waste.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "Hauler"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Algae Ponds"
+          ]
+        }
+      ],
+      "sources": [
+        "Arms Locker"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "reflex-coil",
+      "name": "Reflex Coil",
+      "aliases": [],
+      "rarity": "Superior",
+      "factions": [
+        "Traxus",
+        "Arachne"
+      ],
+      "price": 1000,
+      "description": "A spool of myelin-coated filament for use in biological synthetics.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "AI Uplink",
+            "Bio-Research"
+          ]
+        }
+      ],
+      "sources": [
+        "Lockdown Zone",
+        "Locked Room (Superior)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "sparkleaf",
+      "name": "Sparkleaf",
+      "aliases": [],
+      "rarity": "Enhanced",
+      "factions": [
+        "Nucaloric"
+      ],
+      "price": 50,
+      "description": "High in silica content, making this plant a valuable resource on Tau Ceti IV.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "Overflow"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Greenhouse"
+          ]
+        }
+      ],
+      "sources": [
+        "Grassy Areas"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "sterilized-biostripping",
+      "name": "Sterilized Biostripping",
+      "aliases": [],
+      "rarity": "Deluxe",
+      "factions": [
+        "Nucaloric"
+      ],
+      "price": 30,
+      "description": "Advanced material made of reclaimed waste and treated with a powerful bioagent, making it safe to handle.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "Hauler"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Algae Ponds"
+          ]
+        }
+      ],
+      "sources": [
+        "Arms Locker",
+        "Locked Room (Deluxe)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "storage-drive",
+      "name": "Storage Drive",
+      "aliases": [],
+      "rarity": "Enhanced",
+      "factions": [
+        "Sekiguchi"
+      ],
+      "price": 50,
+      "description": "A potential treasure trove of colony-era data.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "South Relay"
+          ]
+        }
+      ],
+      "sources": [
+        "Core Storage"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "surveillance-lens",
+      "name": "Surveillance Lens",
+      "aliases": [],
+      "rarity": "Enhanced",
+      "factions": [
+        "Mida"
+      ],
+      "price": 50,
+      "description": "Restricted equipment used for high-risk military recon.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Quarantine"
+          ]
+        }
+      ],
+      "sources": [
+        "Bioprinter"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "synapse-cube",
+      "name": "Synapse Cube",
+      "aliases": [],
+      "rarity": "Prestige",
+      "factions": [
+        "Arachne",
+        "Sekiguchi"
+      ],
+      "price": 2500,
+      "description": "Essential for integrating the electrical signals within a cyborg shell.",
+      "locations": [
+        {
+          "map": "cryo-archive",
+          "zones": []
+        }
+      ],
+      "sources": [
+        "Locked Room (Prestige)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "tachyon-filament",
+      "name": "Tachyon Filament",
+      "aliases": [],
+      "rarity": "Deluxe",
+      "factions": [
+        "Traxus"
+      ],
+      "price": 300,
+      "description": "Filament that can form itself into intended arrangements of its own accord.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "AI Uplink"
+          ]
+        }
+      ],
+      "sources": [
+        "Bioprinter",
+        "Locked Room (Deluxe)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "tarax-seed",
+      "name": "Tarax Seed",
+      "aliases": [],
+      "rarity": "Deluxe",
+      "factions": [
+        "Nucaloric"
+      ],
+      "price": 30,
+      "description": "Mildly toxic when eaten, but pharmaceuticals can be extracted from the seeds.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "Overflow"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Greenhouse"
+          ]
+        }
+      ],
+      "sources": [
+        "Medical Cabinet",
+        "Grassy Areas",
+        "Locked Room (Deluxe)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "thoughtwave-lens",
+      "name": "Thoughtwave Lens",
+      "aliases": [],
+      "rarity": "Deluxe",
+      "factions": [
+        "Mida"
+      ],
+      "price": 70,
+      "description": "Surveillance equipment able to record impressions of subject's thoughts.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Quarantine"
+          ]
+        }
+      ],
+      "sources": [
+        "Bioprinter",
+        "Locked Room (Deluxe)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "unstable-biomass",
+      "name": "Unstable Biomass",
+      "aliases": [],
+      "rarity": "Standard",
+      "factions": [
+        "Cyberacme",
+        "Nucaloric"
+      ],
+      "price": 10,
+      "description": "A sample of unidentifiable biomass that has molecularly destabilized.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "Hauler",
+            "Overflow"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Algae Ponds",
+            "Greenhouse"
+          ]
+        }
+      ],
+      "sources": [],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "unstable-diode",
+      "name": "Unstable Diode",
+      "aliases": [],
+      "rarity": "Standard",
+      "factions": [
+        "Cyberacme",
+        "Sekiguchi"
+      ],
+      "price": 10,
+      "description": "A diode that has molecularly destabilized.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "North Relay",
+            "South Relay"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Flight Control",
+            "Dormitories"
+          ]
+        }
+      ],
+      "sources": [],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "unstable-gel",
+      "name": "Unstable Gel",
+      "aliases": [],
+      "rarity": "Standard",
+      "factions": [
+        "Cyberacme",
+        "Arachne"
+      ],
+      "price": 10,
+      "description": "A sample of resorcinol-formaldehyde gel that has molecularly destabilized.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Bio-Research"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Processing",
+            "Orientation"
+          ]
+        }
+      ],
+      "sources": [],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "unstable-gunmetal",
+      "name": "Unstable Gunmetal",
+      "aliases": [],
+      "rarity": "Standard",
+      "factions": [
+        "Cyberacme",
+        "Traxus"
+      ],
+      "price": 10,
+      "description": "A piece of gunmetal that has molecularly destabilized.",
+      "locations": [
+        {
+          "map": "perimeter",
+          "zones": [
+            "Station"
+          ]
+        },
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "AI Uplink",
+            "Maintenance"
+          ]
+        }
+      ],
+      "sources": [],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "unstable-lead",
+      "name": "Unstable Lead",
+      "aliases": [],
+      "rarity": "Standard",
+      "factions": [
+        "Cyberacme",
+        "Mida"
+      ],
+      "price": 10,
+      "description": "A chunk of lead that has molecularly destabilized.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Quarantine",
+            "Complex"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Airfield"
+          ]
+        }
+      ],
+      "sources": [],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    },
+    {
+      "id": "volatile-compounds",
+      "name": "Volatile Compounds",
+      "aliases": [],
+      "rarity": "Deluxe",
+      "factions": [
+        "Mida"
+      ],
+      "price": 70,
+      "description": "Highly unpredictable chemicals in an ergonomic carrying case.",
+      "locations": [
+        {
+          "map": "dire-marsh",
+          "zones": [
+            "Complex"
+          ]
+        },
+        {
+          "map": "outpost",
+          "zones": [
+            "Airfield",
+            "Pinwheel Base"
+          ]
+        }
+      ],
+      "sources": [
+        "Munitions Crate",
+        "Locked Room (Deluxe)"
+      ],
+      "expedition": false,
+      "status": "active",
+      "verified_by": []
+    }
+  ]
+}
