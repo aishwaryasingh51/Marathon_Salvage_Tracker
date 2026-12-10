@@ -268,11 +268,25 @@
             if (!groups.has(label)) groups.set(label, []);
             groups.get(label).push(row);
         };
-        rows.forEach((row) => {
+        // each item's zones on this map, in the item's own data order (null = anywhere)
+        const zonesOf = (row) => {
+            const zs = [];
             (row.item.locations || []).filter((l) => l.map === mapDef.id).forEach((loc) => {
-                const zs = loc.zones && loc.zones.length ? loc.zones : [null];
-                zs.forEach((z) => push(z, row));
+                (loc.zones || []).forEach((z) => { if (zs.indexOf(z) === -1) zs.push(z); });
             });
+            return zs;
+        };
+        const info = rows.map((row) => ({ row, zs: zonesOf(row) }));
+        const shared = new Map(); // zone -> number of incomplete tracked items listing it
+        info.forEach(({ row, zs }) => {
+            if (!row.complete) zs.forEach((z) => shared.set(z, (shared.get(z) || 0) + 1));
+        });
+        info.forEach(({ row, zs }) => {
+            if (!zs.length) return push(null, row);
+            let best = zs[0];
+            zs.forEach((z) => { if ((shared.get(z) || 0) > (shared.get(best) || 0)) best = z; });
+            const also = zs.filter((z) => z !== best);
+            push(best, also.length ? Object.assign({}, row, { also }) : row);
         });
         const zoneOrder = mapDef.zones || [];
         const labels = Array.from(groups.keys()).filter((z) => z !== null).sort((a, b) => {

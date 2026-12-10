@@ -136,7 +136,6 @@ function renderResults() {
                 h('div', { cls: 'item-name', text: it.name }),
                 h('div', { cls: 'item-faction', text: (it.factions && it.factions.length ? it.factions.join(', ') : 'Unknown Faction') + (it.status === 'retired' ? ' // RETIRED' : '') })
             ]),
-            it.expedition ? expeditionTag() : null,
             MST.isUnverified(it) ? unverifiedTag() : null,
             rarityDot(color)
         ]);
@@ -162,11 +161,11 @@ function row(r) {
         h('span', { cls: 'row-top' }, [
             rarityDot(color, true),
             h('span', { cls: 'row-name', text: (r.complete ? '✓ ' : '') + item.name }),
-            item.expedition ? expeditionTag() : null,
             MST.isUnverified(item) ? unverifiedTag() : null,
             h('span', { cls: 'row-qty', text: entry.have + '/' + entry.target })
         ]),
-        where ? h('span', { cls: 'row-where', text: where }) : null
+        where ? h('span', { cls: 'row-where', text: where }) : null,
+        r.also && r.also.length ? h('span', { cls: 'row-where', text: 'ALSO: ' + r.also.join(', ') }) : null
     ]);
 
     const btn = (label, act, extra, aria) => h('button', {
